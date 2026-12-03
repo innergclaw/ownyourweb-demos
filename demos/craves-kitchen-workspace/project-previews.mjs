@@ -1,4 +1,4 @@
-import { requestProjectFiles } from "./workspace.mjs?v=6";
+import { requestProjectFiles } from "./workspace.mjs?v=7";
 
 const styles = document.querySelector("#preview-styles");
 const status = document.querySelector("#preview-status");

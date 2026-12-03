@@ -1,4 +1,4 @@
-import { requestProjectFiles } from "./workspace.mjs?v=6";
+import { requestProjectFiles } from "./workspace.mjs?v=7";
 import { formatFileSize } from "../../components/ui/animated-file-upload.mjs?v=1";
 
 const filesView = document.querySelector("#files");

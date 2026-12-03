@@ -6,11 +6,12 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#3b3027">
   <title>Yess Kitchen | Client workspace</title>
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
   <link rel="stylesheet" href="../../components/ui/animated-file-upload.css?v=1">
-  <script type="module" src="./intake.mjs?v=8"></script>
-  <script type="module" src="./project-files.mjs?v=3"></script>
-  <script type="module" src="./project-previews.mjs?v=2"></script>
+  <script type="module" src="./intake.mjs?v=9"></script>
+  <script type="module" src="./project-files.mjs?v=4"></script>
+  <script type="module" src="./project-previews.mjs?v=3"></script>
+  <script type="module" src="./shared-note.mjs?v=1"></script>
 </head>
 <body>
   <main id="access" class="access">
@@ -38,6 +39,7 @@
         <button type="button" data-view="dashboard" aria-current="page">Dashboard</button>
         <button type="button" data-view="previews">Previews</button>
         <button type="button" data-view="files">Files</button>
+        <button type="button" data-view="notes">Notes</button>
       </nav>
       <button type="button" id="lock">Lock<span class="wide-only"> workspace</span></button>
     </aside>
@@ -64,6 +66,11 @@
             <div><dt>Client</dt><dd>Monyatta Dunson</dd></div>
           </dl>
         </div>
+        <section class="shared-note-summary" aria-labelledby="shared-note-summary-title">
+          <h2 id="shared-note-summary-title">Shared project note</h2>
+          <p id="shared-note-summary">Open Notes to view or edit the shared note.</p>
+          <button type="button" class="outline" data-open="notes">Open shared note</button>
+        </section>
         <section id="start-project" class="intake" aria-labelledby="intake-title">
           <h2 id="intake-title">Start project</h2>
           <p>Tell us what you want to create. Add photos, sketches, or examples that show what you have in mind.</p>
@@ -123,6 +130,29 @@
           <p id="project-files-status" role="status"></p>
           <div id="project-submissions"></div>
           <button class="outline" type="button" id="more-project-files" hidden>Load older submissions</button>
+        </div>
+      </section>
+      <section id="notes" aria-labelledby="notes-title" hidden>
+        <header class="page-header"><h1 id="notes-title" tabindex="-1">Shared notes</h1></header>
+        <div class="shared-note">
+          <p id="shared-note-help">Use this note for feedback, decisions, or next steps. Anyone with the workspace code can see and edit the saved note.</p>
+          <form id="shared-note-form">
+            <label for="shared-note-body">Project note</label>
+            <textarea id="shared-note-body" rows="8" maxlength="5000" aria-describedby="shared-note-help" disabled></textarea>
+            <div class="project-actions">
+              <button class="primary" id="save-shared-note" type="submit" disabled>Save note</button>
+              <button class="outline" id="retry-shared-note" type="button" hidden>Try again</button>
+            </div>
+          </form>
+          <p id="shared-note-status" role="status"></p>
+          <section class="shared-note-conflict" id="shared-note-conflict" aria-labelledby="latest-note-title" hidden>
+            <h2 id="latest-note-title">Latest saved note</h2>
+            <p id="shared-note-latest"></p>
+            <div class="project-actions">
+              <button type="button" class="outline" id="shared-note-keep">Keep my draft</button>
+              <button type="button" class="outline" id="shared-note-reload">Use latest note</button>
+            </div>
+          </section>
         </div>
       </section>
       <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">

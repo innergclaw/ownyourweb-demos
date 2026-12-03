@@ -15,9 +15,12 @@ export function sendToIntake(body) {
   });
 }
 
-export function requestProjectFiles(action, params = {}) {
+export function requestProjectFiles(action, params = {}, body) {
+  const headers = { "x-workspace-code": workspaceCode };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
   return fetch(endpoint + "?" + new URLSearchParams({ action, ...params }), {
-    method: "POST", headers: { "x-workspace-code": workspaceCode }, cache: "no-store",
+    method: "POST", headers, cache: "no-store",
+    body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(45000),
   });
 }
@@ -33,6 +36,7 @@ function showView(view, focus = true) {
   if (view === "dashboard") document.dispatchEvent(new Event("project-dashboard-open"));
   if (view === "files") document.dispatchEvent(new Event("project-files-open"));
   if (view === "previews") document.dispatchEvent(new Event("project-previews-open"));
+  if (view === "notes") document.dispatchEvent(new Event("project-notes-open"));
 }
 
 function openWorkspace(focus = true) {
