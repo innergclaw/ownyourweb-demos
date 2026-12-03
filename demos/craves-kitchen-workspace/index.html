@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#11120f">
   <title>Craves Kitchen | Client workspace</title>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
   <link rel="stylesheet" href="../../components/ui/animated-file-upload.css?v=1">
-  <script type="module" src="./intake.mjs?v=6"></script>
-  <script type="module" src="./project-files.mjs?v=1"></script>
+  <script type="module" src="./intake.mjs?v=7"></script>
+  <script type="module" src="./project-files.mjs?v=2"></script>
+  <script type="module" src="./project-previews.mjs?v=1"></script>
 </head>
 <body>
   <main id="access" class="access">
@@ -35,7 +36,8 @@
       <span class="monogram" aria-hidden="true">CK</span>
       <nav aria-label="Workspace">
         <button type="button" data-view="dashboard" aria-current="page">Dashboard</button>
-          <button type="button" data-view="files">Files</button>
+        <button type="button" data-view="previews">Previews</button>
+        <button type="button" data-view="files">Files</button>
       </nav>
       <button type="button" id="lock">Lock<span class="wide-only"> workspace</span></button>
     </aside>
@@ -48,9 +50,10 @@
         <div class="overview">
           <section>
             <h2>Project status</h2>
-            <p><strong>Workspace ready.</strong> Project details and updates will appear here when available.</p>
+            <p><strong>Styles 1 and 2 are ready for review.</strong> Explore three Yess Kitchen logo previews.</p>
             <div class="project-actions">
-              <a class="primary action-link" href="#start-project">Start project</a>
+              <button class="primary" type="button" data-open="previews">View design previews</button>
+              <a class="outline action-link" href="#start-project">Start project</a>
               <button class="outline" type="button" data-open="files">View project files</button>
             </div>
           </section>
@@ -92,6 +95,23 @@
             <button class="outline" type="button" data-open="files">Open project files</button>
           </section>
         </section>
+      </section>
+      <section id="previews" aria-labelledby="previews-title" hidden>
+        <header class="page-header">
+          <h1 id="previews-title" tabindex="-1">Design previews</h1>
+        </header>
+        <div class="preview-content">
+          <p id="preview-status" role="status"></p>
+          <button class="outline" id="retry-previews" type="button" hidden>Try again</button>
+          <div id="preview-styles"></div>
+        </div>
+        <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+          <div class="preview-dialog-header">
+            <h2 id="preview-dialog-title"></h2>
+            <form method="dialog"><button class="outline" autofocus>Close</button></form>
+          </div>
+          <img id="preview-full-image" alt="">
+        </dialog>
       </section>
       <section id="files" aria-labelledby="files-title" hidden>
         <header class="page-header"><h1 id="files-title" tabindex="-1">Project files</h1></header>
