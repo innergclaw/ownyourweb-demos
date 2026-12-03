@@ -1,4 +1,5 @@
-import { requestProjectFiles } from "./workspace.mjs?v=7";
+import { requestProjectFiles } from "./workspace.mjs?v=8";
+import { mountStyleFeedback } from "./style-feedback.mjs?v=1";
 
 const styles = document.querySelector("#preview-styles");
 const status = document.querySelector("#preview-status");
@@ -73,6 +74,7 @@ function renderStyle(style, images) {
   }
   card.append(header, gallery);
   styles.append(card);
+  mountStyleFeedback(card, style.title);
 }
 
 function getManifest() {

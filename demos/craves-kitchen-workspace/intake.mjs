@@ -1,4 +1,4 @@
-import { sendToIntake } from "./workspace.mjs?v=7";
+import { sendToIntake } from "./workspace.mjs?v=8";
 import { mountAnimatedFileUpload } from "../../components/ui/animated-file-upload.mjs?v=1";
 
 const form = document.querySelector("#project-intake");

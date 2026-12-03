@@ -36,7 +36,6 @@ function showView(view, focus = true) {
   if (view === "dashboard") document.dispatchEvent(new Event("project-dashboard-open"));
   if (view === "files") document.dispatchEvent(new Event("project-files-open"));
   if (view === "previews") document.dispatchEvent(new Event("project-previews-open"));
-  if (view === "notes") document.dispatchEvent(new Event("project-notes-open"));
 }
 
 function openWorkspace(focus = true) {
