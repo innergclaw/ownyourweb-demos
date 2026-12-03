@@ -111,18 +111,33 @@ footer { padding-top: 16px; border-top: 1px solid var(--rule); display: flex; fl
 .preview-style + .preview-style { margin-top: 38px; }
 .preview-style-header p, #preview-status { margin-top: 8px; color: var(--muted); }
 #preview-status:empty { display: none; }
-.preview-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.preview-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
 .preview-image { display: grid; width: 100%; min-width: 0; padding: 0; border: 1px solid var(--rule); color: var(--ink); background: #fbfaf6; text-align: left; }
 .preview-image:hover { border-color: var(--muted); }
-.preview-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #f5e9d9; }
+.preview-image img { display: block; width: 100%; height: auto; }
 .preview-image span { display: block; padding: 13px 16px; }
-.preview-dialog { width: min(58rem, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: clamp(12px, 3vw, 24px); border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.preview-dialog {
+  --preview-dialog-padding: clamp(12px, 3vw, 24px);
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: var(--preview-dialog-padding);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
 .preview-dialog::backdrop { background: rgb(17 18 15 / .78); }
 .preview-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .preview-dialog-header .outline { margin: 0; }
-.preview-dialog img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 120px); object-fit: contain; }
+.preview-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 26px - 2 * var(--preview-dialog-padding));
+  max-height: calc(100dvh - 96px - 2 * var(--preview-dialog-padding));
+  margin-inline: auto;
+}
 @media (max-width: 560px) {
-  .preview-gallery { grid-template-columns: 1fr; }
   .rail .monogram { display: none; }
   .rail nav { gap: 2px; }
   .rail button { padding-inline: 8px; }
