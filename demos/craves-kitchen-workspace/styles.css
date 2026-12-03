@@ -130,6 +130,9 @@ footer { padding-top: 16px; border-top: 1px solid var(--rule); display: flex; fl
   html { scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 
+#dashboard > .client-reference { margin-top: 30px; }
+.client-reference .preview-image { margin-top: 14px; }
+.preview-content > .client-reference { margin-bottom: 38px; }
 .preview-content { padding-block: 30px; }
 .preview-style + .preview-style { margin-top: 38px; }
 .preview-style-header p, #preview-status { margin-top: 8px; color: var(--muted); }

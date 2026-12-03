@@ -30,6 +30,7 @@ function showView(view, focus = true) {
     else tab.removeAttribute("aria-current");
   }
   if (focus) document.getElementById(`${view}-title`).focus();
+  if (view === "dashboard") document.dispatchEvent(new Event("project-dashboard-open"));
   if (view === "files") document.dispatchEvent(new Event("project-files-open"));
   if (view === "previews") document.dispatchEvent(new Event("project-previews-open"));
 }

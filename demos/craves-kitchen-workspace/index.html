@@ -6,11 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#3b3027">
   <title>Yess Kitchen | Client workspace</title>
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
   <link rel="stylesheet" href="../../components/ui/animated-file-upload.css?v=1">
-  <script type="module" src="./intake.mjs?v=7"></script>
-  <script type="module" src="./project-files.mjs?v=2"></script>
-  <script type="module" src="./project-previews.mjs?v=1"></script>
+  <script type="module" src="./intake.mjs?v=8"></script>
+  <script type="module" src="./project-files.mjs?v=3"></script>
+  <script type="module" src="./project-previews.mjs?v=2"></script>
 </head>
 <body>
   <main id="access" class="access">
@@ -47,6 +47,9 @@
           <h1 id="dashboard-title" tabindex="-1">Yess Kitchen</h1>
           <p class="tagline">Your cravings are calling. Say Yess.</p>
         </header>
+        <section class="client-reference" aria-labelledby="dashboard-reference-title" data-client-reference hidden>
+          <h2 id="dashboard-reference-title">Reference image from client</h2>
+        </section>
         <div class="overview">
           <section>
             <h2>Project status</h2>
@@ -101,17 +104,13 @@
           <h1 id="previews-title" tabindex="-1">Design previews</h1>
         </header>
         <div class="preview-content">
+          <section class="client-reference" aria-labelledby="previews-reference-title" data-client-reference hidden>
+            <h2 id="previews-reference-title">Reference image from client</h2>
+          </section>
           <p id="preview-status" role="status"></p>
           <button class="outline" id="retry-previews" type="button" hidden>Try again</button>
           <div id="preview-styles"></div>
         </div>
-        <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
-          <div class="preview-dialog-header">
-            <h2 id="preview-dialog-title"></h2>
-            <form method="dialog"><button class="outline" autofocus>Close</button></form>
-          </div>
-          <img id="preview-full-image" alt="">
-        </dialog>
       </section>
       <section id="files" aria-labelledby="files-title" hidden>
         <header class="page-header"><h1 id="files-title" tabindex="-1">Project files</h1></header>
@@ -126,6 +125,13 @@
           <button class="outline" type="button" id="more-project-files" hidden>Load older submissions</button>
         </div>
       </section>
+      <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <div class="preview-dialog-header">
+          <h2 id="preview-dialog-title"></h2>
+          <form method="dialog"><button class="outline" autofocus>Close</button></form>
+        </div>
+        <img id="preview-full-image" alt="">
+      </dialog>
       <footer>Yess Kitchen client workspace <span>Built by OwnYourWeb</span></footer>
     </main>
   </div>
