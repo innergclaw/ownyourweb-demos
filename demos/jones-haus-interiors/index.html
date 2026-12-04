@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#422650">
+  <meta name="description" content="Jones Haus Interiors — glam interior styling and luxury balloon design by interior stylist Brianna Jones. Book a consultation to revamp your home or transform a new space.">
+  <title>Jones Haus Interiors | Glam Interior Styling &amp; Balloon Design</title>
+  <meta property="og:title" content="Jones Haus Interiors">
+  <meta property="og:description" content="Every space holds a possibility. Let us bring yours to life.">
+  <meta property="og:image" content="./assets/hero-transformation.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23fff6d8'/%3E%3Cstop offset='.35' stop-color='%23C9A04D'/%3E%3Cstop offset='.8' stop-color='%235e4113'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&amp;family=Jost:wght@300;400;500;600&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    // Splash plays once per visit, and never when arriving on a section link.
+    (function () {
+      var skip = false;
+      try { skip = sessionStorage.getItem('jhi-splash') === 'seen'; } catch (e) {}
+      if (location.hash && location.hash !== '#home') skip = true;
+      document.documentElement.classList.add(skip ? 'no-splash' : 'has-splash');
+    })();
+  </script>
+</head>
+<body>
+  <!-- SPLASH -->
+  <div class="splash" id="splash" role="dialog" aria-label="Welcome to Jones Haus Interiors">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <svg class="splash-arc" id="splashArc" aria-hidden="true" preserveAspectRatio="xMidYMax meet"></svg>
+    <div class="splash-words">
+      <p class="splash-welcome">Welcome to</p>
+      <p class="splash-name">Jones Haus <br class="m-br">Interiors</p>
+    </div>
+    <button class="splash-skip" id="splashSkip" type="button">Enter</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#home" aria-label="Jones Haus Interiors — home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <radialGradient id="lgG" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fffbea"/><stop offset=".3" stop-color="#e2bd6a"/><stop offset=".7" stop-color="#5e4113"/><stop offset="1" stop-color="#d9b868"/></radialGradient>
+          <radialGradient id="lgP" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#f6ecff"/><stop offset=".3" stop-color="#8a5ea6"/><stop offset=".75" stop-color="#1f0f27"/><stop offset="1" stop-color="#a888c0"/></radialGradient>
+          <radialGradient id="lgW" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#efe7da"/><stop offset="1" stop-color="#b9ab93"/></radialGradient>
+        </defs>
+        <circle cx="17" cy="27" r="13" fill="url(#lgP)"/>
+        <circle cx="33" cy="20" r="11" fill="url(#lgG)"/>
+        <circle cx="34" cy="37" r="7" fill="url(#lgW)"/>
+        <ellipse cx="12.5" cy="21.5" rx="3.6" ry="2" fill="#fff" opacity=".75" transform="rotate(-38 12.5 21.5)"/>
+        <ellipse cx="29.5" cy="15.5" rx="3" ry="1.6" fill="#fff" opacity=".8" transform="rotate(-38 29.5 15.5)"/>
+      </svg>
+      <span class="logo-type">
+        <span class="logo-name">Jones Haus</span>
+        <span class="logo-sub">Interiors</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#consultation" data-nav="consultation" class="nav-cta">Consultation</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Interior styling &amp; balloon design</p>
+        <h1 class="hero-title" id="heroTitle">Every space holds a possibility.<span class="script">Let us bring yours to life.</span></h1>
+        <p class="hero-lede">Meet Brianna Jones, interior stylist and the creative force behind Jones Haus Interiors. Young, fresh, and specializing in glam.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gloss" href="#consultation">Book Consultation</a>
+          <a class="btn btn-line" href="#work">View Our Work</a>
+        </div>
+      </div>
+      <figure class="hero-frame">
+        <div class="arch">
+          <img src="./assets/hero-transformation.jpg" alt="A styled bedroom by Jones Haus Interiors: channel-tufted headboard, zebra-print pillows and velvet throw" width="800" height="1422" fetchpriority="high">
+        </div>
+        <figcaption><span>A Jones Haus</span> transformation</figcaption>
+      </figure>
+      <svg class="hero-balloons" id="heroBalloons" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to our creations"><span></span></a>
+    </section>
+
+    <!-- OUR CREATIONS -->
+    <section class="creations" id="work" aria-labelledby="workTitle">
+      <svg class="corner-balloons" id="cornerBalloons" aria-hidden="true" preserveAspectRatio="xMinYMin meet"></svg>
+      <div class="section-head">
+        <p class="eyebrow eyebrow-light">The work</p>
+        <h2 class="section-title" id="workTitle">Our Creations</h2>
+        <p class="section-sub">Hover to preview. Click to play.</p>
+      </div>
+      <div class="panels" id="panels" role="list"></div>
+    </section>
+
+    <!-- BOOK CONSULTATION -->
+    <section class="consult" id="consultation" aria-labelledby="consultTitle">
+      <div class="consult-copy">
+        <p class="eyebrow">Let's talk about your space</p>
+        <h2 class="consult-title" id="consultTitle">Book<br>Consultation</h2>
+        <p class="consult-text">Need assistance revamping your space? Whether you’re refreshing your home or transforming a new space, let’s bring your vision to life and design your dream place.</p>
+      </div>
+      <div class="consult-card">
+        <form class="form" id="consultForm" novalidate>
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="fContact">Contact Information</label>
+            <input id="fContact" name="contact" type="text" autocomplete="email" required placeholder="Email or phone number">
+          </div>
+          <div class="field">
+            <label for="fIdea">Project Idea</label>
+            <textarea id="fIdea" name="project" rows="5" required placeholder="Tell us about the space and the vision — a room refresh, a new home, an event…"></textarea>
+          </div>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-error" id="formError" role="alert"></p>
+          <button class="btn btn-gloss btn-wide" type="submit" id="formSubmit">Let’s Create</button>
+        </form>
+        <div class="thanks" id="thanks" tabindex="-1" hidden>
+          <svg class="thanks-balloons" viewBox="0 0 120 80" aria-hidden="true">
+            <use href="#thanksTrio"/>
+          </svg>
+          <p>Thank you for sharing your vision with us! Someone from Jones Haus Interiors will reach out to you shortly.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+    <p class="footer-name">Jones Haus Interiors</p>
+    <p class="footer-tag">Glam interiors &middot; Balloon design &middot; Event spaces</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/joneshaus_interiors/" target="_blank" rel="noopener" aria-label="Jones Haus Interiors on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.facebook.com/joneshaus21" target="_blank" rel="noopener" aria-label="Jones Haus Interiors on Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+      </a>
+    </div>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Jones Haus Interiors. All rights reserved.</p>
+  </footer>
+
+  <!-- shared mini balloon trio for the thank-you state -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="tG" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fffbea"/><stop offset=".3" stop-color="#e2bd6a"/><stop offset=".72" stop-color="#5e4113"/><stop offset="1" stop-color="#e9cd84"/></radialGradient>
+      <radialGradient id="tP" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#f6ecff"/><stop offset=".3" stop-color="#8a5ea6"/><stop offset=".75" stop-color="#1f0f27"/><stop offset="1" stop-color="#b293c9"/></radialGradient>
+      <radialGradient id="tW" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#efe7da"/><stop offset="1" stop-color="#b9ab93"/></radialGradient>
+      <g id="thanksTrio">
+        <path d="M40 60 C 44 70, 56 72, 60 79 M80 56 C 76 68, 64 72, 60 79 M60 50 L60 79" stroke="#C9A04D" stroke-width=".8" fill="none"/>
+        <ellipse cx="40" cy="38" rx="19" ry="20" fill="url(#tP)"/>
+        <ellipse cx="80" cy="36" rx="18" ry="19" fill="url(#tG)"/>
+        <ellipse cx="60" cy="24" rx="17" ry="18" fill="url(#tW)"/>
+        <ellipse cx="33" cy="29" rx="5" ry="2.6" fill="#fff" opacity=".8" transform="rotate(-38 33 29)"/>
+        <ellipse cx="73" cy="27" rx="5" ry="2.6" fill="#fff" opacity=".85" transform="rotate(-38 73 27)"/>
+        <ellipse cx="54" cy="16" rx="4.6" ry="2.4" fill="#fff" opacity=".9" transform="rotate(-38 54 16)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="./balloons.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
