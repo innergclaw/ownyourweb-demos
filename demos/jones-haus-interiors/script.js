@@ -108,7 +108,7 @@ const FORM_ENDPOINT = '';
     p.setAttribute('aria-label', `${item.title} — play video`);
     p.innerHTML = `
       <img class="panel-media" src="${item.poster}" alt="" loading="lazy" decoding="async">
-      <video playsinline muted loop preload="none" poster="${item.poster}"></video>
+      <video playsinline muted loop poster="${item.poster}"></video>
       <div class="panel-shade"></div>
       <div class="panel-overlay"></div>
       <span class="panel-num">0${i + 1}</span>
@@ -123,10 +123,9 @@ const FORM_ENDPOINT = '';
     const video = p.querySelector('video');
     // Only wire the video if the file actually exists (keeps panels graceful before files are added).
     if (item.video) {
-      fetch(item.video, { method: 'HEAD' }).then((r) => {
-        const type = r.headers.get('content-type') || '';
-        if (r.ok && !type.includes('text/html')) { video.src = item.video; p.classList.add('has-video'); }
-      }).catch(() => {});
+      video.addEventListener('loadedmetadata', () => p.classList.add('has-video'), { once: true });
+      video.preload = 'metadata';
+      video.src = item.video;
     }
 
     const activate = () => {
