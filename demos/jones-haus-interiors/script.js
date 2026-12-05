@@ -35,7 +35,8 @@ const FORM_ENDPOINT = '';
     points: [[0.66, 0.08], [1.05, 0.36], [0.02, 0.52], [0.52, 0.93]],
   });
   // Our Creations: balloon cascades framing both sides of the section.
-  const sideSvgs = [document.getElementById('sideLeft'), document.getElementById('sideRight')];
+  const sideSvgs = [document.getElementById('sideLeft'), document.getElementById('sideRight')].filter(Boolean);
+  if (sideSvgs.length === 2) {
   Balloons.cascade(sideSvgs[0], 300, 900, {
     seed: 8, steps: 14, scale: 0.9, sparkles: 8, oversizeEvery: 4, thickness: 1.1,
     points: [[0.3, -0.02], [1.0, 0.26], [-0.1, 0.6], [0.5, 1.0]],
@@ -44,6 +45,7 @@ const FORM_ENDPOINT = '';
     seed: 19, steps: 14, scale: 0.9, sparkles: 8, oversizeEvery: 4, thickness: 1.1,
     points: [[0.7, -0.02], [0.0, 0.3], [1.1, 0.62], [0.5, 1.0]],
   });
+  }
 
   const live = (node) => node.classList.add('is-live');
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
