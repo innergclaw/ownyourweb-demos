@@ -34,10 +34,15 @@ const FORM_ENDPOINT = '';
     seed: 31, steps: 20, scale: 1.12, sparkles: 16, oversizeEvery: 4, thickness: 1.25,
     points: [[0.66, 0.08], [1.05, 0.36], [0.02, 0.52], [0.52, 0.93]],
   });
-  const cornerSvg = document.getElementById('cornerBalloons');
-  Balloons.cascade(cornerSvg, 400, 400, {
-    seed: 8, steps: 8, scale: 0.9, sparkles: 6, oversizeEvery: 4, thickness: 1.1,
-    points: [[0.18, 0.62], [0.2, 0.2], [0.5, 0.18], [0.82, 0.22]],
+  // Our Creations: balloon cascades framing both sides of the section.
+  const sideSvgs = [document.getElementById('sideLeft'), document.getElementById('sideRight')];
+  Balloons.cascade(sideSvgs[0], 300, 900, {
+    seed: 8, steps: 14, scale: 0.9, sparkles: 8, oversizeEvery: 4, thickness: 1.1,
+    points: [[0.3, -0.02], [1.0, 0.26], [-0.1, 0.6], [0.5, 1.0]],
+  });
+  Balloons.cascade(sideSvgs[1], 300, 900, {
+    seed: 19, steps: 14, scale: 0.9, sparkles: 8, oversizeEvery: 4, thickness: 1.1,
+    points: [[0.7, -0.02], [0.0, 0.3], [1.1, 0.62], [0.5, 1.0]],
   });
 
   const live = (node) => node.classList.add('is-live');
@@ -47,7 +52,7 @@ const FORM_ENDPOINT = '';
 
   function startPage() {
     live(hero); live(heroSvg);
-    if (io) io.observe(cornerSvg); else live(cornerSvg);
+    sideSvgs.forEach((svg) => (io ? io.observe(svg) : live(svg)));
   }
 
   /* ---------- Splash ---------- */
