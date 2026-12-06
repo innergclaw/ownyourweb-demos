@@ -1,6 +1,7 @@
 # Jones Haus Interiors — Two Keys Demo 02
 
-One-page site: Splash → Hero → Our Creations → Book Consultation → Footer.
+One-page site: Splash → Hero → Our Creations → Meet the Founder → Book a Consultation → Footer.
+Layout v2 follows Alexis's style reference (Slack, Dec 6).
 Static HTML/CSS/JS served by GitHub Pages. No build step.
 
 Live: https://innergclaw.github.io/ownyourweb-demos/demos/jones-haus-interiors/
@@ -18,9 +19,10 @@ Live: https://innergclaw.github.io/ownyourweb-demos/demos/jones-haus-interiors/
    Use portrait 9:16 H.264 at about 1080×1920, under 15 MB each. Until a file is present, its panel shows the cover image and a "Video coming soon" label.
    Source reels: DZGlvPeBrY1, Dc9ShpdOfwt, DZ8qa7XOXb_, DPg0evxDe4X, DLiPqy1yi_f (instagram.com/reel/ID).
 2. **Form delivery.** Set `FORM_ENDPOINT` in `script.js` to a Formspree form URL or `https://formsubmit.co/ajax/<business email>`. When it's empty, the form shows the confirmation message but sends nothing (demo mode).
-3. **Logo.** The header currently uses a placeholder balloon mark and a typeset wordmark. Swap in the real logo inside `<a class="logo">`.
-4. **Hero image.** This is pending. `assets/hero-transformation.jpg` (the bedroom reel cover) holds the spot. Replace it with a styled photo of Brianna, or a higher-resolution transformation photo, at 3:4.6 portrait.
-5. **Custom domain** (optional). Move the folder to its own repo, add a `CNAME` file, and point DNS to GitHub Pages.
+3. **Logo.** `assets/logo.png` was cut out from the Instagram profile image, so it's low resolution and the J and s swashes are clipped. Replace it with the original logo file when available.
+4. **Founder photo.** `assets/founder-brianna.jpg` is cropped from the style reference at low resolution. Replace it with the original photo, roughly square.
+5. **Hero photo.** `assets/hero-balloon-arch.jpg` is a frame from the 03 video. Swap in a high-resolution photo if you want it sharper.
+6. **Custom domain** (optional). Move the folder to its own repo, add a `CNAME` file, and point DNS to GitHub Pages.
 
 ## Swapping panel content
-Edit the `CREATIONS` array in `script.js`. Each entry has a title, cover image, and video path.
+Edit the `CREATIONS` array in `script.js`. Each entry has a title, cover image, and video path. Cards open the video in an on-site viewer.

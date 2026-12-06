@@ -1,17 +1,18 @@
 /* Jones Haus Interiors — site behaviour */
 
 /* ===== EDIT HERE =====================================================
-   OUR CREATIONS — five interchangeable panels.
+   OUR CREATIONS — five interchangeable arched cards.
    To swap content: change the title/poster/video below. Drop the original
    MP4 files in assets/videos/ (portrait 9:16, H.264, ideally < 15 MB each).
-   If a video file is missing, the panel shows its cover image instead.
+   Clicking a card plays its video in an on-site viewer. If a video file is
+   missing, the viewer shows the cover image with "Video coming soon".
    ==================================================================== */
 const CREATIONS = [
-  { title: 'Balloons',    poster: 'assets/posters/01-balloons.jpg',    video: 'assets/videos/01-balloons.mp4',    instagram: 'https://www.instagram.com/reel/DZGlvPeBrY1/' },
-  { title: 'Home',        poster: 'assets/posters/02-home.jpg',        video: 'assets/videos/02-home.mp4',        instagram: 'https://www.instagram.com/reel/Dc9ShpdOfwt/' },
-  { title: 'Balloons',    poster: 'assets/posters/03-balloons.jpg',    video: 'assets/videos/03-balloons.mp4',    instagram: 'https://www.instagram.com/reel/DZ8qa7XOXb_/' },
-  { title: 'Home',        poster: 'assets/posters/04-home.jpg',        video: 'assets/videos/04-home.mp4',        instagram: 'https://www.instagram.com/reel/DPg0evxDe4X/' },
-  { title: 'Event Space', poster: 'assets/posters/05-event-space.jpg', video: 'assets/videos/05-event-space.mp4', instagram: 'https://www.instagram.com/reel/DLiPqy1yi_f/' },
+  { title: 'Balloon Styling', poster: 'assets/posters/01-balloons.jpg',    video: 'assets/videos/01-balloons.mp4',    instagram: 'https://www.instagram.com/reel/DZGlvPeBrY1/' },
+  { title: 'Interiors',       poster: 'assets/posters/02-home.jpg',        video: 'assets/videos/02-home.mp4',        instagram: 'https://www.instagram.com/reel/Dc9ShpdOfwt/' },
+  { title: 'Balloon Design',  poster: 'assets/posters/03-balloons.jpg',    video: 'assets/videos/03-balloons.mp4',    instagram: 'https://www.instagram.com/reel/DZ8qa7XOXb_/' },
+  { title: 'Glam Spaces',     poster: 'assets/posters/04-home.jpg',        video: 'assets/videos/04-home.mp4',        instagram: 'https://www.instagram.com/reel/DPg0evxDe4X/' },
+  { title: 'Event Design',    poster: 'assets/posters/05-event-space.jpg', video: 'assets/videos/05-event-space.mp4', instagram: 'https://www.instagram.com/reel/DLiPqy1yi_f/' },
 ];
 
 /* CONSULTATION FORM DELIVERY
@@ -30,9 +31,9 @@ const FORM_ENDPOINT = '';
   /* ---------- Balloon arrangements ---------- */
   const hero = document.querySelector('.hero');
   const heroSvg = document.getElementById('heroBalloons');
-  Balloons.cascade(heroSvg, 600, 820, {
-    seed: 31, steps: 20, scale: 1.12, sparkles: 16, oversizeEvery: 4, thickness: 1.25,
-    points: [[0.66, 0.08], [1.05, 0.36], [0.02, 0.52], [0.52, 0.93]],
+  Balloons.cascade(heroSvg, 400, 400, {
+    seed: 31, steps: 9, scale: 0.95, sparkles: 8, oversizeEvery: 3, thickness: 1.15,
+    points: [[0.12, 0.92], [0.3, 0.45], [0.62, 0.62], [0.9, 0.2]],
   });
   // Our Creations: balloon cascades framing both sides of the section.
   const sideSvgs = [document.getElementById('sideLeft'), document.getElementById('sideRight')].filter(Boolean);
@@ -98,93 +99,82 @@ const FORM_ENDPOINT = '';
     ['home', 'work', 'consultation'].forEach((id) => spy.observe(document.getElementById(id)));
   }
 
-  /* ---------- Our Creations ---------- */
-  const panelsEl = document.getElementById('panels');
-  if (touch) document.querySelector('.section-sub').textContent = 'Tap a panel to play.';
-  const icons = {
-    sound: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>',
-    mute: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6m0-6l-5 6" stroke="currentColor" stroke-width="1.6"/></svg>',
-    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8"/></svg>',
-  };
+  /* ---------- Our Creations: cards + on-site video viewer ---------- */
+  const cardsEl = document.getElementById('cards');
+  const viewer = document.getElementById('viewer');
+  const vVideo = document.getElementById('viewerVideo');
+  const vPoster = document.getElementById('viewerPoster');
+  const vSoon = document.getElementById('viewerSoon');
+  const vTitle = document.getElementById('viewerTitle');
+  let current = -1;
+  let lastFocus = null;
 
-  const panels = CREATIONS.map((item, i) => {
-    const p = document.createElement('div');
-    p.className = 'panel';
-    p.setAttribute('role', 'listitem');
-    p.tabIndex = 0;
-    p.setAttribute('aria-label', `${item.title} — play video`);
-    p.innerHTML = `
-      <img class="panel-media" src="${item.poster}" alt="" loading="lazy" decoding="async">
-      <video playsinline muted loop poster="${item.poster}"></video>
-      <div class="panel-shade"></div>
-      <div class="panel-overlay"></div>
-      <span class="panel-num">0${i + 1}</span>
-      <div class="panel-label"><strong>${item.title}</strong><em>Play</em></div>
-      <div class="panel-controls">
-        <button type="button" data-act="sound" aria-label="Turn sound on">${icons.mute}</button>
-        <button type="button" data-act="close" aria-label="Close video">${icons.close}</button>
-      </div>
-      <span class="panel-note">Video coming soon</span>`;
-    panelsEl.appendChild(p);
-
-    const video = p.querySelector('video');
-    // Only wire the video if the file actually exists (keeps panels graceful before files are added).
-    if (item.video) {
-      video.addEventListener('loadedmetadata', () => p.classList.add('has-video'), { once: true });
-      video.preload = 'metadata';
-      video.src = item.video;
-    }
-
-    const activate = () => {
-      if (p.classList.contains('is-active')) return;
-      deactivateAll();
-      panelsEl.classList.add('has-active');
-      p.classList.add('is-active');
-      p.setAttribute('aria-label', `${item.title} — now playing`);
-      if (p.classList.contains('has-video')) {
-        video.currentTime = 0;
-        video.play().catch(() => {});
-      }
-      if (window.matchMedia('(max-width: 860px)').matches) {
-        setTimeout(() => p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }), 80);
-      }
-    };
-    p.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-act]');
-      if (btn) {
-        e.stopPropagation();
-        if (btn.dataset.act === 'close') { deactivateAll(); return; }
-        video.muted = !video.muted;
-        btn.innerHTML = video.muted ? icons.mute : icons.sound;
-        btn.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Mute');
-        return;
-      }
-      if (p.classList.contains('is-active') && p.classList.contains('has-video')) {
-        video.paused ? video.play() : video.pause();
-        return;
-      }
-      activate();
-    });
-    p.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
-      if (e.key === 'Escape') deactivateAll();
-    });
-    return { p, video, item };
+  CREATIONS.forEach((item, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.setAttribute('role', 'listitem');
+    card.setAttribute('aria-label', `${item.title} — play video`);
+    card.innerHTML = `
+      <img src="${item.poster}" alt="" loading="lazy" decoding="async">
+      <span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="card-label">${item.title}<span class="arrow" aria-hidden="true">→</span></span>`;
+    card.addEventListener('click', () => open(i));
+    cardsEl.appendChild(card);
   });
 
-  function deactivateAll() {
-    panelsEl.classList.remove('has-active');
-    panels.forEach(({ p, video, item }) => {
-      if (!p.classList.contains('is-active')) return;
-      p.classList.remove('is-active');
-      p.setAttribute('aria-label', `${item.title} — play video`);
-      video.pause(); video.muted = true;
-      const sb = p.querySelector('[data-act="sound"]');
-      sb.innerHTML = icons.mute; sb.setAttribute('aria-label', 'Turn sound on');
-    });
+  function show(i) {
+    current = (i + CREATIONS.length) % CREATIONS.length;
+    const item = CREATIONS[current];
+    vTitle.textContent = item.title;
+    vPoster.src = item.poster;
+    vVideo.pause();
+    if (item.video) {
+      vVideo.poster = item.poster;
+      vVideo.src = item.video;
+      vVideo.hidden = false;
+      vSoon.hidden = true;
+      vVideo.onerror = () => { vVideo.hidden = true; vSoon.hidden = false; };
+      vVideo.play().catch(() => {});
+    } else {
+      vVideo.hidden = true;
+      vSoon.hidden = false;
+    }
   }
-  document.addEventListener('click', (e) => { if (!e.target.closest('.panel')) deactivateAll(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') deactivateAll(); });
+  function open(i) {
+    lastFocus = document.activeElement;
+    viewer.hidden = false;
+    root.classList.add('viewer-open');
+    show(i);
+    viewer.querySelector('.viewer-close').focus({ preventScroll: true });
+  }
+  function close() {
+    vVideo.pause();
+    vVideo.removeAttribute('src');
+    vVideo.load();
+    viewer.hidden = true;
+    root.classList.remove('viewer-open');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  viewer.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) close();
+    const step = e.target.closest('[data-step]');
+    if (step) show(current + Number(step.dataset.step));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  // swipe between videos on touch screens
+  let sx = null;
+  viewer.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 60) show(current + (dx < 0 ? 1 : -1));
+  });
 
   /* ---------- Consultation form ---------- */
   const form = document.getElementById('consultForm');
@@ -233,6 +223,9 @@ const FORM_ENDPOINT = '';
     }
   });
   form.querySelectorAll('input, textarea').forEach((f) => f.addEventListener('input', () => f.closest('.field').classList.remove('is-invalid')));
+  const idea = document.getElementById('fIdea');
+  const grow = () => { idea.style.height = 'auto'; idea.style.height = idea.scrollHeight + 2 + 'px'; };
+  idea.addEventListener('input', grow);
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
