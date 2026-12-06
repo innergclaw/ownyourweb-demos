@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&amp;family=Jost:wght@300;400;500;600&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <script>
     // Splash plays once per visit, and never when arriving on a section link.
     (function () {
@@ -25,14 +25,16 @@
   </script>
 </head>
 <body>
-  <!-- SPLASH -->
-  <div class="splash" id="splash" role="dialog" aria-label="Welcome to Jones Haus Interiors">
-    <div class="splash-glow" aria-hidden="true"></div>
-    <svg class="splash-arc" id="splashArc" aria-hidden="true" preserveAspectRatio="xMidYMax meet"></svg>
+  <!-- SPLASH: walk into the arch, then white transition -->
+  <div class="splash is-waiting" id="splash" role="dialog" aria-label="Welcome to Jones Haus Interiors">
+    <img class="splash-still" id="splashStill" src="./assets/splash-arch.jpg" alt="" aria-hidden="true">
+    <video class="splash-media" id="splashVideo" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="splash-vignette" aria-hidden="true"></div>
     <div class="splash-words">
       <p class="splash-welcome">Welcome to</p>
       <p class="splash-name">Jones Haus <br class="m-br">Interiors</p>
     </div>
+    <div class="splash-white" aria-hidden="true"></div>
     <button class="splash-skip" id="splashSkip" type="button">Enter</button>
   </div>
 
@@ -177,7 +179,7 @@
     </defs>
   </svg>
 
-  <script src="./balloons.js?v=8"></script>
-  <script src="./script.js?v=8"></script>
+  <script src="./balloons.js?v=9"></script>
+  <script src="./script.js?v=9"></script>
 </body>
 </html>

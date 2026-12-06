@@ -24,5 +24,8 @@ Live: https://innergclaw.github.io/ownyourweb-demos/demos/jones-haus-interiors/
 5. **Hero photo.** `assets/hero-balloon-arch.jpg` is a frame from the 03 video. Swap in a high-resolution photo if you want it sharper.
 6. **Custom domain** (optional). Move the folder to its own repo, add a `CNAME` file, and point DNS to GitHub Pages.
 
+## Splash
+The intro is a walk-in video toward the balloon arch, made in Higgsfield (Seedance 2.5) from `assets/splash-arch.jpg`. It ends with a wash to white, and the site fades up from it. The two clips (wide for desktop, tall for phones) are linked from Higgsfield's CDN in `SPLASH_VIDEO` in `script.js`. Download them into `assets/videos/` and point those paths at the local files for a fully self-hosted site. If a clip can't load, the still photo does a slow push-in instead.
+
 ## Swapping panel content
 Edit the `CREATIONS` array in `script.js`. Each entry has a title, cover image, and video path. Cards open the video in an on-site viewer.

@@ -21,6 +21,14 @@ const CREATIONS = [
    FormSubmit: 'https://formsubmit.co/ajax/hello@example.com'
    Left empty, the form runs in demo mode (shows the confirmation, sends nothing). */
 const FORM_ENDPOINT = '';
+
+/* SPLASH VIDEO — the walk-in intro. 'wide' plays on landscape screens,
+   'tall' on phones. Swap these for local files (e.g. assets/videos/splash-wide.mp4)
+   once downloaded. If a video can't load, the still photo does a slow push-in instead. */
+const SPLASH_VIDEO = {
+  wide: 'https://d8j0ntlcm91z4.cloudfront.net/user_3LtpTzMFf1kM7B6kCX6xTDXXjok/hf_20261206_191342_cbe121f9-2eb4-4424-97c3-1c6d2c9da0ad.mp4',
+  tall: 'https://d8j0ntlcm91z4.cloudfront.net/user_3LtpTzMFf1kM7B6kCX6xTDXXjok/hf_20261206_191241_30a27788-5be8-4d58-b415-7803ef17bc0b.mp4',
+};
 /* =================================================================== */
 
 (function () {
@@ -58,27 +66,48 @@ const FORM_ENDPOINT = '';
     sideSvgs.forEach((svg) => (io ? io.observe(svg) : live(svg)));
   }
 
-  /* ---------- Splash ---------- */
+  /* ---------- Splash: walk-in video, white wash, site fades up ---------- */
   const splash = document.getElementById('splash');
   if (root.classList.contains('has-splash')) {
-    const arcSvg = document.getElementById('splashArc');
-    Balloons.arc(arcSvg, 1000, 760);
-    requestAnimationFrame(() => live(arcSvg));
-    let done = false;
-    const leave = () => {
+    const sv = document.getElementById('splashVideo');
+    let done = false, whiteTimer = null;
+    const finish = () => {
       if (done) return; done = true;
+      clearTimeout(whiteTimer);
       try { sessionStorage.setItem('jhi-splash', 'seen'); } catch (e) {}
-      splash.classList.add('is-leaving');
-      root.classList.add('splash-done');
-      startPage();
-      setTimeout(() => splash.remove(), 1200);
+      splash.classList.add('is-white');
+      setTimeout(() => {
+        root.classList.add('splash-done');
+        startPage();
+        splash.classList.add('is-leaving');
+        setTimeout(() => splash.remove(), 1200);
+      }, reduce ? 200 : 850);
     };
-    const timer = setTimeout(leave, reduce ? 1200 : 4300);
-    document.getElementById('splashSkip').addEventListener('click', () => { clearTimeout(timer); leave(); });
-    splash.addEventListener('click', (e) => { if (e.target === splash || e.target.closest('svg')) { clearTimeout(timer); leave(); } });
-    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' || e.key === 'Enter') { clearTimeout(timer); leave(); document.removeEventListener('keydown', esc); } });
-    // nav links work even mid-splash
-    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => { clearTimeout(timer); leave(); }));
+    const useStill = () => {
+      splash.classList.remove('is-waiting');
+      splash.classList.add('use-still');
+      whiteTimer = setTimeout(finish, reduce ? 900 : 3900);
+    };
+    const tallScreen = window.innerHeight > window.innerWidth;
+    const src = (tallScreen ? SPLASH_VIDEO.tall : SPLASH_VIDEO.wide) || SPLASH_VIDEO.wide || SPLASH_VIDEO.tall;
+    if (reduce || !src) {
+      useStill();
+    } else {
+      sv.src = src;
+      const giveUp = setTimeout(() => { sv.pause(); useStill(); }, 3500);
+      sv.addEventListener('playing', () => {
+        clearTimeout(giveUp);
+        splash.classList.remove('is-waiting');
+        const lead = 0.9; // start the white wash just before the clip ends
+        const ms = Math.max(1200, ((sv.duration || 5) - sv.currentTime - lead) * 1000);
+        whiteTimer = setTimeout(finish, ms);
+      }, { once: true });
+      sv.addEventListener('error', () => { clearTimeout(giveUp); useStill(); }, { once: true });
+      sv.play().catch(() => {});
+    }
+    document.getElementById('splashSkip').addEventListener('click', finish);
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' || e.key === 'Enter') { finish(); document.removeEventListener('keydown', esc); } });
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', finish));
   } else {
     splash.remove();
     root.classList.add('splash-done');
