@@ -3,40 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F3E9">
-  <meta name="description" content="Jones Haus Interiors — glam interior styling and luxury balloon design by interior stylist Brianna Jones. Book a consultation to revamp your home or transform a new space.">
+  <meta name="theme-color" content="#F7F0E8">
+  <meta name="description" content="Jones Haus Interiors — glam interior styling and signature balloon artistry by interior stylist Brianna Jones. Book a consultation for your space or next event.">
   <title>Jones Haus Interiors | Interior Styling &amp; Balloon Design</title>
   <meta property="og:title" content="Jones Haus Interiors">
   <meta property="og:description" content="Every space holds a possibility. Let us bring yours to life.">
-  <meta property="og:image" content="./assets/hero-balloon-arch.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23fff6d8'/%3E%3Cstop offset='.35' stop-color='%23C9A04D'/%3E%3Cstop offset='.8' stop-color='%235e4113'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E">
+  <meta property="og:image" content="./assets/hero-silver-arch.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 30 32 12l20 18' fill='none' stroke='%23B88B42' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&amp;family=Jost:wght@300;400;500;600&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=9">
-  <script>
-    // Splash plays once per visit, and never when arriving on a section link.
-    (function () {
-      var skip = false;
-      try { skip = sessionStorage.getItem('jhi-splash') === 'seen'; } catch (e) {}
-      if (location.hash && location.hash !== '#home') skip = true;
-      document.documentElement.classList.add(skip ? 'no-splash' : 'has-splash');
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body>
-  <!-- SPLASH: walk into the arch, then white transition -->
-  <div class="splash is-waiting" id="splash" role="dialog" aria-label="Welcome to Jones Haus Interiors">
-    <img class="splash-still" id="splashStill" src="./assets/splash-arch.jpg" alt="" aria-hidden="true">
-    <video class="splash-media" id="splashVideo" muted playsinline preload="auto" aria-hidden="true"></video>
-    <div class="splash-vignette" aria-hidden="true"></div>
-    <div class="splash-words">
-      <p class="splash-welcome">Welcome to</p>
-      <p class="splash-name">Jones Haus <br class="m-br">Interiors</p>
-    </div>
-    <div class="splash-white" aria-hidden="true"></div>
-    <button class="splash-skip" id="splashSkip" type="button">Enter</button>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- HEADER -->
   <header class="site-header" id="siteHeader">
@@ -50,30 +30,28 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="window-light" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow">Interior styling &amp;<br>balloon design</p>
-        <h1 class="hero-title" id="heroTitle">Every space holds a possibility.</h1>
+        <h1 class="hero-title" id="heroTitle">Every space<br>holds a<br>possibility.</h1>
         <p class="hero-script">Let us bring yours to life.</p>
         <div class="hero-actions">
-          <a class="btn btn-plum" href="#consultation">Book Consultation <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="#work">View Our Work <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="#consultation">Book Consultation <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#work">View Our Work <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="./assets/hero-balloon-arch.jpg" alt="Gold and pearl balloon garland framing a sequin wall, styled by Jones Haus Interiors" width="720" height="760" fetchpriority="high">
+        <img src="./assets/hero-silver-arch.jpg" alt="Silver, pearl and clear balloon garland framing a tiered ivory arch and silver sequin wall, by Jones Haus Interiors" width="1122" height="1402" fetchpriority="high">
       </figure>
-      <svg class="hero-balloons" id="heroBalloons" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
     </section>
 
     <!-- OUR CREATIONS -->
     <section class="creations" id="work" aria-labelledby="workTitle">
-      <svg class="side-balloons side-left" id="sideLeft" aria-hidden="true" preserveAspectRatio="xMidYMin meet"></svg>
-      <svg class="side-balloons side-right" id="sideRight" aria-hidden="true" preserveAspectRatio="xMidYMin meet"></svg>
       <h2 class="section-title" id="workTitle"><span><em>Our</em> Creations</span></h2>
-      <div class="cards" id="cards" role="list"></div>
+      <ul class="cards" id="cards"></ul>
     </section>
 
     <!-- MEET THE FOUNDER -->
@@ -86,7 +64,7 @@
         <h2 class="founder-name" id="founderTitle">Brianna Jones</h2>
         <p class="founder-role">Interior Stylist &amp; Creative Director</p>
         <p class="founder-text">Meet Brianna Jones, interior stylist and the creative force behind Jones Haus Interiors. Young, fresh, and specializing in glam, Brianna creates elevated interiors and unforgettable event experiences through thoughtful design and signature balloon artistry.</p>
-        <a class="btn btn-plum" href="https://www.instagram.com/joneshaus_interiors/" target="_blank" rel="noopener">Learn More <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="https://www.instagram.com/joneshaus_interiors/" target="_blank" rel="noopener">Learn More <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -104,7 +82,7 @@
               <label class="field"><span class="sr-only">Name</span>
                 <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Name">
               </label>
-              <label class="field"><span class="sr-only">Contact information</span>
+              <label class="field"><span class="sr-only">Contact information (email or phone)</span>
                 <input id="fContact" name="contact" type="text" autocomplete="email" required placeholder="Contact">
               </label>
             </div>
@@ -116,7 +94,7 @@
             <button class="btn btn-gold btn-wide" type="submit" id="formSubmit">Request a Consultation <span class="arrow" aria-hidden="true">→</span></button>
           </form>
           <div class="thanks" id="thanks" tabindex="-1" hidden>
-            <svg class="thanks-balloons" viewBox="0 0 120 80" aria-hidden="true"><use href="#thanksTrio"/></svg>
+            <span class="thanks-rule" aria-hidden="true"></span>
             <p>Thank you for sharing your vision with us! Someone from Jones Haus Interiors will reach out to you shortly.</p>
           </div>
         </div>
@@ -130,56 +108,36 @@
       <span class="follow-label">Follow along</span>
       <span class="follow-rule" aria-hidden="true"></span>
       <a href="https://www.instagram.com/joneshaus_interiors/" target="_blank" rel="noopener" aria-label="Jones Haus Interiors on Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
       </a>
       <a href="https://www.facebook.com/joneshaus21" target="_blank" rel="noopener" aria-label="Jones Haus Interiors on Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M13.1 19.5v-6h2l.3-2.3h-2.3V9.7c0-.7.2-1.1 1.1-1.1h1.3V6.5c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2v2.3h2v6h2.4z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M13.1 19.5v-6h2l.3-2.3h-2.3V9.7c0-.7.2-1.1 1.1-1.1h1.3V6.5c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2v2.3h2v6h2.4z"/></svg>
       </a>
     </div>
     <p class="footer-copy">&copy; <span id="year">2026</span> Jones Haus Interiors. All rights reserved.</p>
   </footer>
 
-  <!-- VIDEO VIEWER (plays on-site, never redirects) -->
+  <!-- PORTFOLIO VIEWER (photos and videos open on-site, never redirect) -->
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
     <div class="viewer-backdrop" data-close></div>
     <div class="viewer-stage">
-      <button class="viewer-btn viewer-close" type="button" data-close aria-label="Close video">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8"/></svg>
+      <button class="viewer-btn viewer-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
       <button class="viewer-btn viewer-prev" type="button" data-step="-1" aria-label="Previous">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       </button>
-      <div class="viewer-frame">
-        <img id="viewerPoster" alt="">
+      <div class="viewer-frame" id="viewerFrame">
+        <img id="viewerImage" alt="">
         <video id="viewerVideo" playsinline loop controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
-        <span class="viewer-soon" id="viewerSoon">Video coming soon</span>
       </div>
       <button class="viewer-btn viewer-next" type="button" data-step="1" aria-label="Next">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       </button>
-      <p class="viewer-title" id="viewerTitle"></p>
+      <p class="viewer-caption"><span id="viewerTitle"></span> <span class="viewer-count" id="viewerCount"></span></p>
     </div>
   </div>
 
-  <!-- shared mini balloon trio for the thank-you state -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <radialGradient id="tG" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fffbea"/><stop offset=".3" stop-color="#e2bd6a"/><stop offset=".72" stop-color="#5e4113"/><stop offset="1" stop-color="#e9cd84"/></radialGradient>
-      <radialGradient id="tP" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#f6ecff"/><stop offset=".3" stop-color="#b48fcc"/><stop offset=".75" stop-color="#4a2a5c"/><stop offset="1" stop-color="#c8aadc"/></radialGradient>
-      <radialGradient id="tW" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#efe7da"/><stop offset="1" stop-color="#b9ab93"/></radialGradient>
-      <g id="thanksTrio">
-        <path d="M40 60 C 44 70, 56 72, 60 79 M80 56 C 76 68, 64 72, 60 79 M60 50 L60 79" stroke="#C9A04D" stroke-width=".8" fill="none"/>
-        <ellipse cx="40" cy="38" rx="19" ry="20" fill="url(#tP)"/>
-        <ellipse cx="80" cy="36" rx="18" ry="19" fill="url(#tG)"/>
-        <ellipse cx="60" cy="24" rx="17" ry="18" fill="url(#tW)"/>
-        <ellipse cx="33" cy="29" rx="5" ry="2.6" fill="#fff" opacity=".8" transform="rotate(-38 33 29)"/>
-        <ellipse cx="73" cy="27" rx="5" ry="2.6" fill="#fff" opacity=".85" transform="rotate(-38 73 27)"/>
-        <ellipse cx="54" cy="16" rx="4.6" ry="2.4" fill="#fff" opacity=".9" transform="rotate(-38 54 16)"/>
-      </g>
-    </defs>
-  </svg>
-
-  <script src="./balloons.js?v=9"></script>
-  <script src="./script.js?v=9"></script>
+  <script src="./script.js?v=10"></script>
 </body>
 </html>
