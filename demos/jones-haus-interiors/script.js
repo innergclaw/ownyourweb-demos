@@ -1,227 +1,355 @@
 /* Jones Haus Interiors — site behaviour */
 
 /* ===== EDIT HERE =====================================================
-   OUR CREATIONS — four arched cards, per the approved reference.
-   Each card opens an on-site viewer that steps through its items
-   (photos and/or videos). Only the client's own work goes here.
-   Videos: portrait 9:16 MP4 (H.264) in assets/videos/.
+   All content below is authentic Jones Haus Interiors work.
+   Add, remove or reorder entries freely; the page builds itself from them.
+   gallery items: { type: 'image', src, alt } or { type: 'video', src, poster }
    ==================================================================== */
-const PORTFOLIO = [
+const IMG = (name, w) => `assets/img/${name}-${w}.webp`;
+
+/* Featured Work carousel (one project per slide) */
+const FEATURED = [
   {
-    title: 'Balloon Styling',
-    cover: 'assets/portfolio/cover-bridal-shower.jpg',
-    alt: 'Green, ivory and gold balloon garland at a bridal shower with oversized paper flowers',
-    items: [
-      { type: 'image', src: 'assets/portfolio/bridal-shower.jpg', alt: 'Bridal shower balloon installation in sage green, ivory and gold' },
-      { type: 'image', src: 'assets/portfolio/arch-red-carpet.jpg', alt: 'Silver, ivory and gold balloon arch with gold sequin wall and red carpet' },
-      { type: 'image', src: 'assets/portfolio/arch-gold-stage.jpg', alt: 'Balloon arch with clear orbs, gold sequin wall and red stage' },
-      { type: 'video', src: 'assets/videos/03-balloons.mp4', poster: 'assets/portfolio/arch-gold-stage.jpg' },
+    title: 'Bride in Bloom',
+    description: 'A sophisticated bridal shower blending elevated balloon artistry, florals, and timeless design.',
+    image: { src: IMG('bride-in-bloom', 1089), srcset: `${IMG('bride-in-bloom', 700)} 700w, ${IMG('bride-in-bloom', 1089)} 1089w`, alt: 'Sage green, ivory, silver and gold balloon installation with oversized white florals at a bridal shower' },
+    gallery: [
+      { type: 'image', src: IMG('bride-in-bloom', 1089), alt: 'Bride in Bloom bridal shower balloon installation' },
     ],
   },
   {
-    title: 'Interiors',
-    cover: 'assets/portfolio/cover-interiors.jpg',
-    alt: 'Living room styled with a grey sectional, monochrome art and a slatted wood wall',
-    items: [
-      { type: 'video', src: 'assets/videos/02-home.mp4', poster: 'assets/portfolio/cover-interiors.jpg' },
+    title: 'A Night in Hollywood',
+    description: 'A red-carpet celebration framed by marquee stars, a crystal chandelier, and black, gold and red balloon artistry.',
+    image: { src: IMG('hollywood', 895), srcset: `${IMG('hollywood', 600)} 600w, ${IMG('hollywood', 895)} 895w`, alt: 'Hollywood-themed installation with marquee stars, film reels and black, gold and red balloons', position: '50% 30%' },
+    gallery: [
+      { type: 'image', src: IMG('hollywood', 895), alt: 'A Night in Hollywood installation' },
+      { type: 'video', src: 'assets/videos/01-balloons.mp4', poster: IMG('hollywood-video-poster', 720) },
     ],
   },
   {
-    title: 'Glam Spaces',
-    cover: 'assets/portfolio/cover-pink-celebration.jpg',
-    alt: 'Pink celebration space with velvet chairs, pink and gold balloon clusters and dressed tables',
-    items: [
-      { type: 'video', src: 'assets/videos/05-event-space.mp4', poster: 'assets/portfolio/cover-pink-celebration.jpg' },
-    ],
-  },
-  {
-    title: 'Event Design',
-    cover: 'assets/portfolio/cover-hollywood.jpg',
-    alt: 'Hollywood-themed installation with marquee stars and black, gold and red balloons',
-    items: [
-      { type: 'video', src: 'assets/videos/01-balloons.mp4', poster: 'assets/portfolio/cover-hollywood.jpg' },
+    title: 'Pink Celebration',
+    description: 'A blush-to-fuchsia celebration with velvet lounge seating, layered balloon clusters, and dressed tables.',
+    image: { src: IMG('pink-celebration', 720), srcset: `${IMG('pink-celebration', 720)} 720w`, alt: 'Pink celebration space with velvet chairs, pink and gold balloons and dressed tables', position: '50% 55%' },
+    gallery: [
+      { type: 'image', src: IMG('pink-celebration', 720), alt: 'Pink celebration space' },
+      { type: 'video', src: 'assets/videos/05-event-space.mp4', poster: IMG('pink-celebration', 720) },
     ],
   },
 ];
 
-/* CONSULTATION FORM DELIVERY
-   Paste a form endpoint here to have inquiries emailed to the business, e.g.
+/* Our Creations categories (three arches) */
+const CATEGORIES = [
+  {
+    title: 'Balloon Artistry',
+    cover: { src: IMG('hero-silver-arch', 800), alt: 'Silver and ivory balloon installation framing a tiered arch', position: '35% 35%' },
+    gallery: [
+      { type: 'image', src: IMG('hero-silver-arch', 1120), alt: 'Silver, pearl and clear balloon garland around a tiered ivory arch' },
+      { type: 'image', src: IMG('arch-red-carpet', 1177), alt: 'Silver, ivory and gold balloon arch with gold sequin wall and red carpet' },
+      { type: 'image', src: IMG('arch-gold-stage', 1122), alt: 'Balloon arch with clear orbs, gold sequin wall and red stage' },
+      { type: 'image', src: IMG('bride-in-bloom', 1089), alt: 'Bride in Bloom bridal shower installation' },
+      { type: 'video', src: 'assets/videos/03-balloons.mp4', poster: IMG('arch-gold-stage', 700) },
+    ],
+  },
+  {
+    title: 'Interior Styling',
+    cover: { src: IMG('interiors-living-room', 720), alt: 'Living room styled with a grey sectional, monochrome art and a slatted wood wall', position: '50% 40%' },
+    gallery: [
+      { type: 'image', src: IMG('interiors-living-room', 720), alt: 'Styled living room by Jones Haus Interiors' },
+      { type: 'video', src: 'assets/videos/02-home.mp4', poster: IMG('interiors-living-room', 720) },
+    ],
+  },
+  {
+    title: 'Event Design',
+    cover: { src: IMG('hollywood', 600), alt: 'Hollywood-themed installation with marquee stars and black, gold and red balloons', position: '50% 28%' },
+    gallery: [
+      { type: 'image', src: IMG('hollywood', 895), alt: 'A Night in Hollywood installation' },
+      { type: 'video', src: 'assets/videos/01-balloons.mp4', poster: IMG('hollywood-video-poster', 720) },
+      { type: 'image', src: IMG('pink-celebration', 720), alt: 'Pink celebration space' },
+      { type: 'video', src: 'assets/videos/05-event-space.mp4', poster: IMG('pink-celebration', 720) },
+    ],
+  },
+];
+
+/* CONSULTATION FORM DELIVERY — required before launch.
+   Paste a form endpoint that emails the business, e.g.
    Formspree:  'https://formspree.io/f/xxxxxxxx'
    FormSubmit: 'https://formsubmit.co/ajax/hello@example.com'
-   Left empty, the form runs in demo mode (shows the confirmation, sends nothing). */
+   While empty, the form does NOT pretend to send: it tells visitors to use Instagram. */
 const FORM_ENDPOINT = '';
 /* =================================================================== */
 
 (function () {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* ---------- Header state + active nav ---------- */
+  /* ---------- Header: scroll state, active link, mobile menu ---------- */
   const header = document.getElementById('siteHeader');
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 30);
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
   const navLinks = [...document.querySelectorAll('[data-nav]')];
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === e.target.id));
+        if (e.isIntersecting) navLinks.forEach((a) => {
+          const on = a.dataset.nav === e.target.id;
+          a.classList.toggle('is-active', on);
+          on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+        });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'work', 'consultation'].forEach((id) => spy.observe(document.getElementById(id)));
+    ['home', 'work', 'services', 'consultation'].forEach((id) => spy.observe(document.getElementById(id)));
   }
 
-  /* ---------- Our Creations cards ---------- */
-  const cardsEl = document.getElementById('cards');
-  PORTFOLIO.forEach((group, gi) => {
-    const li = document.createElement('li');
-    const hasVideo = group.items.some((it) => it.type === 'video');
-    const words = group.title.split(' ');
-    li.innerHTML = `
-      <button type="button" class="card" aria-label="${group.title} — open portfolio">
-        <img src="${group.cover}" alt="${group.alt}" loading="lazy" decoding="async" width="720" height="960">
-        <span class="card-kind" aria-hidden="true">${hasVideo ? 'Watch' : 'View'}</span>
-        <span class="card-label">${words.join('<br>')}<span class="arrow" aria-hidden="true">→</span></span>
-      </button>`;
-    li.querySelector('.card').addEventListener('click', () => openViewer(gi));
-    cardsEl.appendChild(li);
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('siteNav');
+  const setMenu = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
+    if (open) nav.querySelector('a').focus();
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
   });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  /* ---------- Viewer: photos + videos on-site ---------- */
+  /* ---------- Gallery lightbox ---------- */
   const viewer = document.getElementById('viewer');
   const frame = document.getElementById('viewerFrame');
   const vImg = document.getElementById('viewerImage');
   const vVid = document.getElementById('viewerVideo');
   const vTitle = document.getElementById('viewerTitle');
   const vCount = document.getElementById('viewerCount');
-  // flatten every item so the arrows move through the whole portfolio
-  const flat = [];
-  PORTFOLIO.forEach((g, gi) => g.items.forEach((it, ii) => flat.push({ ...it, group: gi, index: ii })));
-  let pos = 0;
-  let lastFocus = null;
+  const vPrev = viewer.querySelector('.viewer-prev');
+  const vNext = viewer.querySelector('.viewer-next');
+  let gallery = null, gIndex = 0, lastFocus = null;
 
-  function show(p) {
-    pos = (p + flat.length) % flat.length;
-    const it = flat[pos];
-    const g = PORTFOLIO[it.group];
-    vTitle.textContent = g.title;
-    vCount.textContent = g.items.length > 1 ? `${it.index + 1} / ${g.items.length}` : '';
+  function showItem(i) {
+    gIndex = (i + gallery.items.length) % gallery.items.length;
+    const it = gallery.items[gIndex];
+    vTitle.textContent = gallery.title;
+    vCount.textContent = gallery.items.length > 1 ? `${gIndex + 1} / ${gallery.items.length}` : '';
     vVid.pause();
     if (it.type === 'video') {
-      frame.classList.remove('is-photo');
-      vImg.hidden = true;
-      vVid.hidden = false;
+      frame.classList.add('is-video');
+      vImg.hidden = true; vVid.hidden = false;
       vVid.poster = it.poster || '';
       vVid.src = it.src;
-      vVid.onerror = () => { vVid.hidden = true; vImg.src = it.poster || g.cover; vImg.alt = g.alt; vImg.hidden = false; };
+      vVid.onerror = () => { vVid.hidden = true; vImg.src = it.poster || ''; vImg.alt = gallery.title; vImg.hidden = false; };
       vVid.play().catch(() => {});
     } else {
-      frame.classList.add('is-photo');
+      frame.classList.remove('is-video');
       vVid.removeAttribute('src'); vVid.load(); vVid.hidden = true;
-      vImg.src = it.src; vImg.alt = it.alt || g.alt; vImg.hidden = false;
+      vImg.src = it.src; vImg.alt = it.alt || gallery.title; vImg.hidden = false;
     }
   }
-  function openViewer(groupIndex) {
+  function openGallery(title, items) {
     lastFocus = document.activeElement;
+    gallery = { title, items };
+    const multi = items.length > 1;
+    vPrev.disabled = !multi; vNext.disabled = !multi;
     viewer.hidden = false;
     root.classList.add('viewer-open');
-    show(flat.findIndex((it) => it.group === groupIndex));
+    showItem(0);
     viewer.querySelector('.viewer-close').focus({ preventScroll: true });
   }
-  function closeViewer() {
+  function closeGallery() {
     vVid.pause(); vVid.removeAttribute('src'); vVid.load();
     viewer.hidden = true;
     root.classList.remove('viewer-open');
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   viewer.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close]')) closeViewer();
+    if (e.target.closest('[data-close]')) closeGallery();
     const step = e.target.closest('[data-step]');
-    if (step) show(pos + Number(step.dataset.step));
+    if (step && !step.disabled) showItem(gIndex + Number(step.dataset.step));
   });
   document.addEventListener('keydown', (e) => {
     if (viewer.hidden) return;
-    if (e.key === 'Escape') closeViewer();
-    if (e.key === 'ArrowRight') show(pos + 1);
-    if (e.key === 'ArrowLeft') show(pos - 1);
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowRight' && gallery.items.length > 1) showItem(gIndex + 1);
+    if (e.key === 'ArrowLeft' && gallery.items.length > 1) showItem(gIndex - 1);
     if (e.key === 'Tab') { // keep focus inside the dialog
-      const f = [...viewer.querySelectorAll('button, video[controls]')].filter((n) => !n.hidden && n.offsetParent);
-      if (!f.length) return;
+      const f = [...viewer.querySelectorAll('button:not([disabled]), video[controls]')].filter((n) => !n.hidden && n.offsetParent);
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  let sx = null;
-  viewer.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  let vsx = null;
+  viewer.addEventListener('touchstart', (e) => { vsx = e.touches[0].clientX; }, { passive: true });
   viewer.addEventListener('touchend', (e) => {
+    if (vsx === null || !gallery || gallery.items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - vsx; vsx = null;
+    if (Math.abs(dx) > 60) showItem(gIndex + (dx < 0 ? 1 : -1));
+  });
+
+  /* ---------- 04 Featured Work carousel ---------- */
+  const carousel = document.getElementById('carousel');
+  const vp = document.getElementById('carouselViewport');
+  const dots = document.getElementById('carouselDots');
+  let current = 0, timer = null, paused = false;
+
+  FEATURED.forEach((p, i) => {
+    const slide = document.createElement('article');
+    slide.className = 'slide';
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+    slide.setAttribute('aria-label', `${i + 1} of ${FEATURED.length}: ${p.title}`);
+    slide.innerHTML = `
+      <div class="slide-media">
+        <img src="${esc(p.image.src)}" srcset="${esc(p.image.srcset)}" sizes="(max-width: 900px) 92vw, 640px"
+             alt="${esc(p.image.alt)}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"
+             style="object-position:${p.image.position || '50% 50%'}">
+      </div>
+      <div class="slide-info">
+        <p class="slide-label">Featured work</p>
+        <h3 class="slide-title">${esc(p.title)}</h3>
+        <p class="slide-desc">${esc(p.description)}</p>
+        <button type="button" class="text-link" data-project="${i}">View Project <span class="arrow" aria-hidden="true">→</span></button>
+      </div>`;
+    vp.appendChild(slide);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Show ${p.title}`);
+    dot.addEventListener('click', () => { go(i); restart(); });
+    dots.appendChild(dot);
+  });
+  const slides = [...vp.children];
+  const dotBtns = [...dots.children];
+
+  function go(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      const on = n === current;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('button').forEach((b) => (b.tabIndex = on ? 0 : -1));
+    });
+    dotBtns.forEach((d, n) => d.setAttribute('aria-current', String(n === current)));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (reduce || paused || slides.length < 2) return;
+    timer = setInterval(() => go(current + 1), 7000); // slow, elegant autoplay
+  }
+  const pause = () => { paused = true; clearInterval(timer); };
+  const resume = () => { paused = false; restart(); };
+
+  carousel.querySelectorAll('.carousel-arrow').forEach((b) => b.addEventListener('click', () => { go(current + Number(b.dataset.dir)); restart(); }));
+  vp.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-project]');
+    if (b) { const p = FEATURED[Number(b.dataset.project)]; pause(); openGallery(p.title, p.gallery); }
+  });
+  carousel.addEventListener('mouseenter', pause);
+  carousel.addEventListener('mouseleave', () => { if (viewer.hidden) resume(); });
+  carousel.addEventListener('focusin', pause);
+  carousel.addEventListener('focusout', (e) => { if (!carousel.contains(e.relatedTarget)) resume(); });
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { go(current + 1); }
+    if (e.key === 'ArrowLeft') { go(current - 1); }
+  });
+  document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : restart()));
+  // touch swipe
+  let sx = null, sy = null;
+  vp.addEventListener('touchstart', (e) => { pause(); sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  vp.addEventListener('touchend', (e) => {
     if (sx === null) return;
-    const dx = e.changedTouches[0].clientX - sx; sx = null;
-    if (Math.abs(dx) > 60) show(pos + (dx < 0 ? 1 : -1));
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+    setTimeout(resume, 4000);
+  });
+  go(0); restart();
+
+  /* ---------- 05 Our Creations ---------- */
+  const arches = document.getElementById('arches');
+  CATEGORIES.forEach((c) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <button type="button" class="arch-card" aria-label="${esc(c.title)} — open gallery">
+        <span class="arch-frame"><img src="${esc(c.cover.src)}" alt="${esc(c.cover.alt)}" loading="lazy" decoding="async" style="object-position:${c.cover.position || '50% 50%'}"></span>
+        <span class="arch-title">${esc(c.title)}</span>
+      </button>`;
+    li.querySelector('button').addEventListener('click', () => openGallery(c.title, c.gallery));
+    arches.appendChild(li);
   });
 
   /* ---------- Gentle reveal on scroll ---------- */
-  const revealTargets = document.querySelectorAll('.hero-copy > *, .hero-photo, .section-title, .cards li, .founder-photo, .founder-copy > *, .consult-copy, .consult-form-wrap');
   if (!reduce && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('.hero-copy > *, .featured .carousel, .section-title, .arches li, .founder-photo, .founder-copy > *, .cta-inner, .consult-head, .form');
     const ro = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); ro.unobserve(e.target); } });
     }, { threshold: 0.12 });
-    revealTargets.forEach((el, i) => {
-      el.classList.add('reveal');
-      el.style.transitionDelay = `${(i % 4) * 0.08}s`;
-      ro.observe(el);
-    });
+    targets.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = `${(i % 4) * 0.08}s`; ro.observe(el); });
   }
 
-  /* ---------- Consultation form ---------- */
+  /* ---------- 08 Consultation form ---------- */
   const form = document.getElementById('consultForm');
   const thanks = document.getElementById('thanks');
-  const err = document.getElementById('formError');
+  const status = document.getElementById('formStatus');
   const submit = document.getElementById('formSubmit');
-  const fv = (n) => form.elements.namedItem(n).value.trim();
+  const fields = {
+    name: { el: document.getElementById('fName'), msg: 'Please share your name.' },
+    contact: { el: document.getElementById('fContact'), msg: 'Please add an email or phone number.' },
+    project: { el: document.getElementById('fIdea'), msg: 'Tell us a little about your project.' },
+  };
+  const looksLikeContact = (v) => /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 10;
+
+  function validate() {
+    let first = null;
+    Object.entries(fields).forEach(([key, f]) => {
+      const v = f.el.value.trim();
+      let msg = v ? '' : f.msg;
+      if (!msg && key === 'contact' && !looksLikeContact(v)) msg = 'Please enter a valid email or a 10-digit phone number.';
+      f.el.closest('.field').classList.toggle('is-invalid', !!msg);
+      f.el.setAttribute('aria-invalid', String(!!msg));
+      document.getElementById(f.el.getAttribute('aria-describedby')).textContent = msg;
+      if (msg && !first) first = f.el;
+    });
+    return first;
+  }
+  Object.values(fields).forEach((f) => f.el.addEventListener('input', () => {
+    if (f.el.closest('.field').classList.contains('is-invalid')) validate();
+  }));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    err.textContent = '';
-    let firstBad = null;
-    form.querySelectorAll('[required]').forEach((f) => {
-      const bad = !f.value.trim();
-      f.closest('.field').classList.toggle('is-invalid', bad);
-      if (bad && !firstBad) firstBad = f;
-    });
-    if (firstBad) { err.textContent = 'Please fill in each field so we can reach you.'; firstBad.focus(); return; }
-    if (fv('_gotcha')) return; // bot
+    status.textContent = '';
+    const bad = validate();
+    if (bad) { bad.focus(); return; }
+    if (form.elements.namedItem('_gotcha').value) return; // bot
 
-    const data = {
-      name: fv('name'),
-      contact: fv('contact'),
-      project: fv('project'),
-      _subject: 'New consultation inquiry — Jones Haus Interiors website',
-    };
+    if (!FORM_ENDPOINT) {
+      status.textContent = 'Online inquiries are being connected. For now, please message us on Instagram @joneshaus_interiors.';
+      return;
+    }
     const label = submit.innerHTML;
     submit.disabled = true; submit.textContent = 'Sending…';
     try {
-      if (FORM_ENDPOINT) {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
-        });
-        if (!res.ok) throw new Error('Request failed');
-      } else {
-        console.info('[Jones Haus] Demo mode — inquiry not sent. Set FORM_ENDPOINT in script.js.', data);
-        await new Promise((r) => setTimeout(r, 700));
-      }
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: fields.name.el.value.trim(),
+          contact: fields.contact.el.value.trim(),
+          project: fields.project.el.value.trim(),
+          _subject: 'New consultation inquiry — Jones Haus Interiors website',
+        }),
+      });
+      if (!res.ok) throw new Error('Request failed');
       form.hidden = true;
       thanks.hidden = false;
       thanks.focus();
     } catch (ex) {
-      err.textContent = 'Something went wrong sending your message. Please try again, or reach us on Instagram.';
+      status.textContent = 'Something went wrong sending your message. Please try again, or reach us on Instagram.';
       submit.disabled = false; submit.innerHTML = label;
     }
   });
-  form.querySelectorAll('input, textarea').forEach((f) => f.addEventListener('input', () => f.closest('.field').classList.remove('is-invalid')));
-  const idea = document.getElementById('fIdea');
-  idea.addEventListener('input', () => { idea.style.height = 'auto'; idea.style.height = idea.scrollHeight + 2 + 'px'; });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

@@ -4,106 +4,144 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F0E8">
-  <meta name="description" content="Jones Haus Interiors — glam interior styling and signature balloon artistry by interior stylist Brianna Jones. Book a consultation for your space or next event.">
-  <title>Jones Haus Interiors | Interior Styling &amp; Balloon Design</title>
+  <meta name="description" content="Jones Haus Interiors — interior styling, event design and signature balloon artistry by Brianna Jones. Book a consultation to bring your vision to life.">
+  <title>Jones Haus Interiors | Interior Styling &amp; Event Design</title>
   <meta property="og:title" content="Jones Haus Interiors">
-  <meta property="og:description" content="Every space holds a possibility. Let us bring yours to life.">
-  <meta property="og:image" content="./assets/hero-silver-arch.jpg">
+  <meta property="og:description" content="Every space tells a story. We design interiors and create unforgettable celebrations.">
+  <meta property="og:image" content="./assets/img/hero-silver-arch-1120.webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 30 32 12l20 18' fill='none' stroke='%23B88B42' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="./assets/img/hero-silver-arch-1120.webp" imagesrcset="./assets/img/hero-silver-arch-800.webp 800w, ./assets/img/hero-silver-arch-1120.webp 1120w" imagesizes="(max-width: 900px) 100vw, 54vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- HEADER -->
+  <!-- 02 HEADER & NAVIGATION -->
   <header class="site-header" id="siteHeader">
     <a class="logo" href="#home" aria-label="Jones Haus Interiors — home">
       <img src="./assets/logo.png" alt="Jones Haus Interiors" width="560" height="247">
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Main">
       <a href="#home" data-nav="home">Home</a>
       <a href="#work" data-nav="work">Work</a>
+      <a href="#services" data-nav="services">Services</a>
       <a href="#consultation" data-nav="consultation" class="nav-cta">Consultation</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- 03 HERO -->
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="window-light" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">Interior styling &amp;<br>balloon design</p>
-        <h1 class="hero-title" id="heroTitle">Every space<br>holds a<br>possibility.</h1>
-        <p class="hero-script">Let us bring yours to life.</p>
+        <p class="eyebrow">Interior styling &amp; event design</p>
+        <h1 class="hero-title" id="heroTitle">Every Space<br>Tells a Story.</h1>
+        <p class="hero-script">We design interiors and create<br>unforgettable celebrations<br>that bring yours to life.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#consultation">Book Consultation <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="#consultation">Book a Consultation <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="#work">View Our Work <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="./assets/hero-silver-arch.jpg" alt="Silver, pearl and clear balloon garland framing a tiered ivory arch and silver sequin wall, by Jones Haus Interiors" width="1122" height="1402" fetchpriority="high">
-      </figure>
-    </section>
-
-    <!-- OUR CREATIONS -->
-    <section class="creations" id="work" aria-labelledby="workTitle">
-      <h2 class="section-title" id="workTitle"><span><em>Our</em> Creations</span></h2>
-      <ul class="cards" id="cards"></ul>
-    </section>
-
-    <!-- MEET THE FOUNDER -->
-    <section class="founder" id="founder" aria-labelledby="founderTitle">
-      <figure class="founder-photo">
-        <img src="./assets/founder-brianna.jpg" alt="Brianna Jones, founder of Jones Haus Interiors" width="752" height="750" loading="lazy">
-      </figure>
-      <div class="founder-copy">
-        <p class="eyebrow eyebrow-after">Meet the founder</p>
-        <h2 class="founder-name" id="founderTitle">Brianna Jones</h2>
-        <p class="founder-role">Interior Stylist &amp; Creative Director</p>
-        <p class="founder-text">Meet Brianna Jones, interior stylist and the creative force behind Jones Haus Interiors. Young, fresh, and specializing in glam, Brianna creates elevated interiors and unforgettable event experiences through thoughtful design and signature balloon artistry.</p>
-        <a class="btn btn-primary" href="https://www.instagram.com/joneshaus_interiors/" target="_blank" rel="noopener">Learn More <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="hero-photo">
+        <img src="./assets/img/hero-silver-arch-1120.webp"
+             srcset="./assets/img/hero-silver-arch-800.webp 800w, ./assets/img/hero-silver-arch-1120.webp 1120w"
+             sizes="(max-width: 900px) 100vw, 54vw"
+             alt="Silver, pearl and clear balloon garland framing a tiered ivory arch and silver sequin wall, by Jones Haus Interiors"
+             width="1120" height="1404" fetchpriority="high">
       </div>
     </section>
 
-    <!-- BOOK A CONSULTATION -->
+    <!-- 04 FEATURED WORK CAROUSEL -->
+    <section class="featured" id="work" aria-labelledby="featuredLabel">
+      <h2 class="sr-only" id="featuredLabel">Featured work</h2>
+      <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+        <button class="carousel-arrow prev" type="button" data-dir="-1" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="carousel-viewport" id="carouselViewport" aria-live="polite"></div>
+        <button class="carousel-arrow next" type="button" data-dir="1" aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="carousel-dots" id="carouselDots" role="group" aria-label="Choose a project"></div>
+    </section>
+
+    <!-- 05 OUR CREATIONS -->
+    <section class="creations" id="services" aria-labelledby="creationsTitle">
+      <h2 class="section-title" id="creationsTitle"><span>Our Creations</span></h2>
+      <ul class="arches" id="arches"></ul>
+    </section>
+
+    <!-- 06 MEET THE FOUNDER -->
+    <section class="founder" id="founder" aria-labelledby="founderTitle">
+      <div class="window-light window-light--founder" aria-hidden="true"></div>
+      <figure class="founder-photo">
+        <img src="./assets/img/founder-brianna-800.webp"
+             srcset="./assets/img/founder-brianna-600.webp 600w, ./assets/img/founder-brianna-800.webp 800w"
+             sizes="(max-width: 900px) 80vw, 34vw"
+             alt="Brianna Jones, founder of Jones Haus Interiors" width="800" height="1000" loading="lazy" decoding="async">
+      </figure>
+      <div class="founder-copy">
+        <p class="eyebrow eyebrow-gold">Meet the founder</p>
+        <h2 class="founder-name" id="founderTitle">Brianna Jones</h2>
+        <p class="founder-text">Brianna Jones is the creative force behind Jones Haus Interiors, bringing an artful eye for glamour, sophistication, and individuality to every space she touches. Through expressive interiors and captivating balloon artistry, she transforms ordinary environments into extraordinary experiences.</p>
+        <a class="text-link" href="https://www.instagram.com/joneshaus_interiors/" target="_blank" rel="noopener">Our Story <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 07 CONSULTATION CALL-TO-ACTION -->
+    <section class="cta-band" aria-label="Book a consultation">
+      <div class="cta-inner">
+        <p class="cta-statement">Let’s bring your vision to life</p>
+        <span class="cta-divider" aria-hidden="true"></span>
+        <a class="btn btn-gold-outline" href="#consultation">Book a Consultation <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 08 CONSULTATION FORM -->
     <section class="consult" id="consultation" aria-labelledby="consultTitle">
-      <div class="consult-inner">
-        <div class="consult-copy">
-          <h2 class="consult-title" id="consultTitle">Book a <em>Consultation</em></h2>
-          <span class="consult-rule" aria-hidden="true"></span>
-          <p class="consult-sub">Let’s discuss your space<br>or next event.</p>
-        </div>
-        <div class="consult-form-wrap">
-          <form class="form" id="consultForm" novalidate>
-            <div class="form-row">
-              <label class="field"><span class="sr-only">Name</span>
-                <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Name">
-              </label>
-              <label class="field"><span class="sr-only">Contact information (email or phone)</span>
-                <input id="fContact" name="contact" type="text" autocomplete="email" required placeholder="Contact">
-              </label>
-            </div>
-            <label class="field"><span class="sr-only">Project idea</span>
-              <textarea id="fIdea" name="project" rows="1" required placeholder="Project Idea (e.g. Interior Styling, Balloon Design, Event)"></textarea>
-            </label>
-            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="form-error" id="formError" role="alert"></p>
-            <button class="btn btn-gold btn-wide" type="submit" id="formSubmit">Request a Consultation <span class="arrow" aria-hidden="true">→</span></button>
-          </form>
-          <div class="thanks" id="thanks" tabindex="-1" hidden>
-            <span class="thanks-rule" aria-hidden="true"></span>
-            <p>Thank you for sharing your vision with us! Someone from Jones Haus Interiors will reach out to you shortly.</p>
+      <div class="consult-head">
+        <h2 class="consult-title" id="consultTitle">Book a Consultation</h2>
+        <p class="consult-script">Let’s bring your vision to life.</p>
+      </div>
+      <form class="form" id="consultForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required aria-describedby="fNameErr">
+            <span class="field-error" id="fNameErr"></span>
+          </div>
+          <div class="field">
+            <label for="fContact">Contact information</label>
+            <input id="fContact" name="contact" type="text" autocomplete="email" required placeholder="Email or phone" aria-describedby="fContactErr">
+            <span class="field-error" id="fContactErr"></span>
           </div>
         </div>
+        <div class="field">
+          <label for="fIdea">Project idea</label>
+          <textarea id="fIdea" name="project" rows="4" required placeholder="Interior styling, balloon design, an event…" aria-describedby="fIdeaErr"></textarea>
+          <span class="field-error" id="fIdeaErr"></span>
+        </div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-wide" type="submit" id="formSubmit">Request a Consultation <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+      <div class="thanks" id="thanks" tabindex="-1" hidden>
+        <span class="thanks-rule" aria-hidden="true"></span>
+        <p>Thank you! Someone will reach out to you shortly.</p>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- 09 FOOTER -->
   <footer class="footer">
+    <img class="footer-logo" src="./assets/logo.png" alt="Jones Haus Interiors" width="560" height="247" loading="lazy">
     <div class="follow">
       <span class="follow-label">Follow along</span>
       <span class="follow-rule" aria-hidden="true"></span>
@@ -117,27 +155,27 @@
     <p class="footer-copy">&copy; <span id="year">2026</span> Jones Haus Interiors. All rights reserved.</p>
   </footer>
 
-  <!-- PORTFOLIO VIEWER (photos and videos open on-site, never redirect) -->
+  <!-- GALLERY LIGHTBOX (photos and videos open on-site) -->
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
     <div class="viewer-backdrop" data-close></div>
     <div class="viewer-stage">
-      <button class="viewer-btn viewer-close" type="button" data-close aria-label="Close">
+      <button class="viewer-btn viewer-close" type="button" data-close aria-label="Close gallery">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
-      <button class="viewer-btn viewer-prev" type="button" data-step="-1" aria-label="Previous">
+      <button class="viewer-btn viewer-prev" type="button" data-step="-1" aria-label="Previous image">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       </button>
       <div class="viewer-frame" id="viewerFrame">
         <img id="viewerImage" alt="">
         <video id="viewerVideo" playsinline loop controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
       </div>
-      <button class="viewer-btn viewer-next" type="button" data-step="1" aria-label="Next">
+      <button class="viewer-btn viewer-next" type="button" data-step="1" aria-label="Next image">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
       </button>
       <p class="viewer-caption"><span id="viewerTitle"></span> <span class="viewer-count" id="viewerCount"></span></p>
     </div>
   </div>
 
-  <script src="./script.js?v=10"></script>
+  <script src="./script.js?v=11"></script>
 </body>
 </html>
