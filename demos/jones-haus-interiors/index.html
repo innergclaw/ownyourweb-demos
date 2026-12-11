@@ -7,14 +7,14 @@
   <meta name="description" content="Jones Haus Interiors — interior styling, event design and signature balloon artistry by Brianna Jones. Book a consultation to bring your vision to life.">
   <title>Jones Haus Interiors | Interior Styling &amp; Event Design</title>
   <meta property="og:title" content="Jones Haus Interiors">
-  <meta property="og:description" content="Every space tells a story. We design interiors and create unforgettable celebrations.">
+  <meta property="og:description" content="Every space holds a possibility. Let us bring yours to life.">
   <meta property="og:image" content="./assets/img/hero-silver-arch-1120.webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 30 32 12l20 18' fill='none' stroke='%23B88B42' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="./assets/img/hero-silver-arch-1120.webp" imagesrcset="./assets/img/hero-silver-arch-800.webp 800w, ./assets/img/hero-silver-arch-1120.webp 1120w" imagesizes="(max-width: 900px) 100vw, 54vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,8 +41,8 @@
       <div class="window-light" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow">Interior styling &amp; event design</p>
-        <h1 class="hero-title" id="heroTitle">Every Space<br>Tells a Story.</h1>
-        <p class="hero-script">We design interiors and create<br>unforgettable celebrations<br>that bring yours to life.</p>
+        <h1 class="hero-title" id="heroTitle">Every Space<br>Holds a<br>Possibility.</h1>
+        <p class="hero-script">Let us bring yours to life.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#consultation">Book a Consultation <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="#work">View Our Work <span class="arrow" aria-hidden="true">→</span></a>
@@ -123,6 +123,13 @@
             <span class="field-error" id="fContactErr"></span>
           </div>
         </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fDate">Project date</label>
+            <input id="fDate" name="date" type="date" aria-describedby="fDateErr">
+            <span class="field-error" id="fDateErr"></span>
+          </div>
+        </div>
         <div class="field">
           <label for="fIdea">Project idea</label>
           <textarea id="fIdea" name="project" rows="4" required placeholder="Interior styling, balloon design, an event…" aria-describedby="fIdeaErr"></textarea>
@@ -176,6 +183,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=11"></script>
+  <script src="./script.js?v=12"></script>
 </body>
 </html>

@@ -12,9 +12,10 @@ const FEATURED = [
   {
     title: 'Bride in Bloom',
     description: 'A sophisticated bridal shower blending elevated balloon artistry, florals, and timeless design.',
-    image: { src: IMG('bride-in-bloom', 1089), srcset: `${IMG('bride-in-bloom', 700)} 700w, ${IMG('bride-in-bloom', 1089)} 1089w`, alt: 'Sage green, ivory, silver and gold balloon installation with oversized white florals at a bridal shower' },
+    image: { src: IMG('bride-in-bloom-v2', 1122), srcset: `${IMG('bride-in-bloom-v2', 700)} 700w, ${IMG('bride-in-bloom-v2', 1122)} 1122w`, alt: 'Bride in Bloom bridal shower: sage green, ivory, silver and gold balloons with oversized white florals beneath gold lettering', position: '50% 38%' },
     gallery: [
-      { type: 'image', src: IMG('bride-in-bloom', 1089), alt: 'Bride in Bloom bridal shower balloon installation' },
+      { type: 'image', src: IMG('bride-in-bloom-v2', 1122), alt: 'Bride in Bloom bridal shower balloon installation' },
+      { type: 'image', src: IMG('bride-in-bloom', 1089), alt: 'Bride in Bloom installation, alternate view' },
     ],
   },
   {
@@ -29,9 +30,10 @@ const FEATURED = [
   {
     title: 'Pink Celebration',
     description: 'A blush-to-fuchsia celebration with velvet lounge seating, layered balloon clusters, and dressed tables.',
-    image: { src: IMG('pink-celebration', 720), srcset: `${IMG('pink-celebration', 720)} 720w`, alt: 'Pink celebration space with velvet chairs, pink and gold balloons and dressed tables', position: '50% 55%' },
+    image: { src: IMG('pink-celebration-v2', 921), srcset: `${IMG('pink-celebration-v2', 700)} 700w, ${IMG('pink-celebration-v2', 921)} 921w`, alt: 'Pink celebration table with rose centerpiece, striped awning shelf and metallic pink balloons', position: '50% 48%' },
     gallery: [
-      { type: 'image', src: IMG('pink-celebration', 720), alt: 'Pink celebration space' },
+      { type: 'image', src: IMG('pink-celebration-v2', 921), alt: 'Pink celebration tablescape' },
+      { type: 'image', src: IMG('pink-celebration', 720), alt: 'Pink celebration lounge' },
       { type: 'video', src: 'assets/videos/05-event-space.mp4', poster: IMG('pink-celebration', 720) },
     ],
   },
@@ -41,20 +43,21 @@ const FEATURED = [
 const CATEGORIES = [
   {
     title: 'Balloon Artistry',
-    cover: { src: IMG('hero-silver-arch', 800), alt: 'Silver and ivory balloon installation framing a tiered arch', position: '35% 35%' },
+    cover: { src: IMG('balloon-artistry-gold-pearl', 700), alt: 'Gold, pearl and silver balloon installation against a gold sequin wall', position: '40% 42%' },
     gallery: [
+      { type: 'image', src: IMG('balloon-artistry-gold-pearl', 941), alt: 'Gold, pearl and silver balloon installation with gold sequin wall' },
       { type: 'image', src: IMG('hero-silver-arch', 1120), alt: 'Silver, pearl and clear balloon garland around a tiered ivory arch' },
       { type: 'image', src: IMG('arch-red-carpet', 1177), alt: 'Silver, ivory and gold balloon arch with gold sequin wall and red carpet' },
       { type: 'image', src: IMG('arch-gold-stage', 1122), alt: 'Balloon arch with clear orbs, gold sequin wall and red stage' },
-      { type: 'image', src: IMG('bride-in-bloom', 1089), alt: 'Bride in Bloom bridal shower installation' },
+      { type: 'image', src: IMG('bride-in-bloom-v2', 1122), alt: 'Bride in Bloom bridal shower installation' },
       { type: 'video', src: 'assets/videos/03-balloons.mp4', poster: IMG('arch-gold-stage', 700) },
     ],
   },
   {
     title: 'Interior Styling',
-    cover: { src: IMG('interiors-living-room', 720), alt: 'Living room styled with a grey sectional, monochrome art and a slatted wood wall', position: '50% 40%' },
+    cover: { src: IMG('interiors-living-room-v2', 700), alt: 'Living room with a grey sectional, monochrome art, slatted wood wall and round fluted coffee table', position: '40% 55%' },
     gallery: [
-      { type: 'image', src: IMG('interiors-living-room', 720), alt: 'Styled living room by Jones Haus Interiors' },
+      { type: 'image', src: IMG('interiors-living-room-v2', 1086), alt: 'Styled living room by Jones Haus Interiors' },
       { type: 'video', src: 'assets/videos/02-home.mp4', poster: IMG('interiors-living-room', 720) },
     ],
   },
@@ -64,7 +67,8 @@ const CATEGORIES = [
     gallery: [
       { type: 'image', src: IMG('hollywood', 895), alt: 'A Night in Hollywood installation' },
       { type: 'video', src: 'assets/videos/01-balloons.mp4', poster: IMG('hollywood-video-poster', 720) },
-      { type: 'image', src: IMG('pink-celebration', 720), alt: 'Pink celebration space' },
+      { type: 'image', src: IMG('pink-celebration-v2', 921), alt: 'Pink celebration tablescape' },
+      { type: 'image', src: IMG('pink-celebration', 720), alt: 'Pink celebration lounge' },
       { type: 'video', src: 'assets/videos/05-event-space.mp4', poster: IMG('pink-celebration', 720) },
     ],
   },
@@ -298,6 +302,9 @@ const FORM_ENDPOINT = '';
     contact: { el: document.getElementById('fContact'), msg: 'Please add an email or phone number.' },
     project: { el: document.getElementById('fIdea'), msg: 'Tell us a little about your project.' },
   };
+  const dateEl = document.getElementById('fDate');
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateEl.min = today.toISOString().slice(0, 10);
   const looksLikeContact = (v) => /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 10;
 
   function validate() {
@@ -311,6 +318,12 @@ const FORM_ENDPOINT = '';
       document.getElementById(f.el.getAttribute('aria-describedby')).textContent = msg;
       if (msg && !first) first = f.el;
     });
+    // project date is optional, but can't be in the past
+    const dateMsg = dateEl.value && dateEl.value < dateEl.min ? 'Please choose today or a future date.' : '';
+    dateEl.closest('.field').classList.toggle('is-invalid', !!dateMsg);
+    dateEl.setAttribute('aria-invalid', String(!!dateMsg));
+    document.getElementById('fDateErr').textContent = dateMsg;
+    if (dateMsg && !first) first = dateEl;
     return first;
   }
   Object.values(fields).forEach((f) => f.el.addEventListener('input', () => {
@@ -337,6 +350,7 @@ const FORM_ENDPOINT = '';
         body: JSON.stringify({
           name: fields.name.el.value.trim(),
           contact: fields.contact.el.value.trim(),
+          project_date: dateEl.value || 'Not specified',
           project: fields.project.el.value.trim(),
           _subject: 'New consultation inquiry — Jones Haus Interiors website',
         }),

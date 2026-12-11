@@ -1,18 +1,18 @@
 # Jones Haus Interiors — Two Keys Demo 02
 
-Single-page site, built to Alexis's development brief (Dec 6), the Featured Work carousel spec (Dec 8), and the bio and photo updates (Dec 9).
+Single-page site, built to Alexis's development brief (Dec 6), the Featured Work carousel spec (Dec 8), and her bio, photo and copy updates (Dec 9).
 Static HTML/CSS/JS served by GitHub Pages. No framework, no dependencies, no build step.
 
 Live: https://innergclaw.github.io/ownyourweb-demos/demos/jones-haus-interiors/
 
 ## Sections
 1. Header: logo; Home / Work / Services / Consultation; hamburger menu at 900px and below
-2. Hero: "Every Space Tells a Story.", with the silver-arch photo masked into the ivory
+2. Hero: "Every Space Holds a Possibility." / "Let us bring yours to life.", with the silver-arch photo masked into the ivory
 3. Featured Work carousel (`#work`): Bride in Bloom, A Night in Hollywood, Pink Celebration. Arrows, dots, swipe, and 7s autoplay that pauses on interaction; View Project opens a gallery
 4. Our Creations (`#services`): Balloon Artistry, Interior Styling, Event Design; each opens a gallery
 5. Meet the Founder: new portrait and bio (Dec 9); Our Story links to Instagram
 6. CTA band: "Let's bring your vision to life", linking to the form
-7. Consultation form (`#consultation`): validation, loading and error states, and a success message
+7. Consultation form (`#consultation`): name, contact, project date (optional calendar, no past dates), and project idea; validation, loading and error states, and a success message
 8. Footer: logo, Follow Along, Instagram and Facebook
 
 ## Files
