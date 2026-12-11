@@ -417,7 +417,9 @@ button { font: inherit; color: inherit; }
   .follow { flex-wrap: wrap; gap: .8rem; }
   .follow-rule { width: 2.4rem; margin: 0; }
   .viewer-frame, .viewer-frame.is-video { height: auto; width: 88vw; max-height: 74svh; }
-  .viewer-stage { grid-template-columns: auto; }
+  .viewer-stage { grid-template-columns: 1fr; justify-items: center; width: 100%; padding: 0 6vw; }
+  .viewer-frame, .viewer-caption { grid-column: 1; }
+  .viewer-caption { width: 100%; text-align: center; margin-top: .8rem; }
   .viewer-prev, .viewer-next { display: none; }
   .viewer-close { transform: none; top: .6rem; right: .6rem; background: rgba(43,16,41,.5); }
 }

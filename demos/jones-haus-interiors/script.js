@@ -15,7 +15,6 @@ const FEATURED = [
     image: { src: IMG('bride-in-bloom-v2', 1122), srcset: `${IMG('bride-in-bloom-v2', 700)} 700w, ${IMG('bride-in-bloom-v2', 1122)} 1122w`, alt: 'Bride in Bloom bridal shower: sage green, ivory, silver and gold balloons with oversized white florals beneath gold lettering', position: '50% 38%' },
     gallery: [
       { type: 'image', src: IMG('bride-in-bloom-v2', 1122), alt: 'Bride in Bloom bridal shower balloon installation' },
-      { type: 'image', src: IMG('bride-in-bloom', 1089), alt: 'Bride in Bloom installation, alternate view' },
     ],
   },
   {
