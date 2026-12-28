@@ -47,7 +47,7 @@ p{margin:0}
 header{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.94),rgba(15,16,17,.94));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
 .logo{background:#fff;padding:4px 8px;border-radius:3px;flex:none}
-.logo img{height:46px;width:auto}
+.logo img{height:54px;width:auto}
 .links{display:flex;gap:22px;margin-left:auto;align-items:center}
 .links a{text-decoration:none;font-weight:600;font-size:15px}
 .links a:hover{color:var(--red)}
@@ -65,7 +65,7 @@ nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-widt
 .hero .ghost{color:#fff}
 .shot{position:relative;align-self:stretch;min-height:360px}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:30% 70%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
-.shot .slash{position:absolute;left:4%;bottom:12%;width:38%;height:12px;background:var(--red);transform:skewX(-30deg);box-shadow:0 22px 0 -4px var(--red),0 44px 0 -7px var(--red)}
+.shot .slash{position:absolute;left:4%;bottom:12%;width:38%;height:12px;background:var(--red);transform:skewX(-30deg);}
 .hero h1 em{font-style:italic}
 .road{height:46px;background:#0b0b0c;margin-top:clamp(40px,6vw,72px);position:relative;overflow:hidden}
 .road::after{content:"";position:absolute;left:0;right:-120px;top:21px;height:4px;background:repeating-linear-gradient(90deg,#f1f1ee 0 56px,transparent 56px 120px);animation:dash 2.4s linear infinite}
@@ -244,7 +244,7 @@ footer .fine a{display:inline;color:#fff}
   <div class="wrap">
     <div>
       <div class="kick">Vehicle logistics from Chester, PA since 2013</div>
-      <h1>Vehicles delivered on time, <em>damage-free</em>.</h1>
+      <h1>Vehicles delivered on time, <em style="white-space:nowrap">damage&#8209;free</em>.</h1>
       <p class="lede">Asset-based auto transport for OEMs, rental fleets, auctions and dealerships along the East Coast. One car or an entire fleet, mostly same-day.</p>
       <div class="acts">
         <a class="btn red" href="#quote">Request a quote</a>
