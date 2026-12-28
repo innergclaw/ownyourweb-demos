@@ -76,7 +76,8 @@ nav{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);max-width
 .hero .ghost{color:#fff}
 .reveal{display:inline-block;position:relative}
 .badgewrap{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:1}
-.badgewrap img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;border-radius:50%}
+.badgewrap::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(#141612,#070806);box-shadow:0 0 60px rgba(123,179,66,.25)}
+.badgewrap img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain}
 .orbit{position:absolute;inset:0;border:2px dashed rgba(123,179,66,.45);border-radius:50%;animation:spin 40s linear infinite}
 .orbit i{position:absolute;width:22px;height:22px;color:var(--gl)}
 .orbit i svg{width:100%;height:100%}
@@ -226,7 +227,7 @@ footer .fine a{display:inline;color:#fff}
 
 <header>
 <nav>
-  <a class="brand" href="#top" aria-label="Watson's Cleaning Company home"><img src="img/logo.jpg" alt="" width="365" height="390"><span><b>Watson's</b><i>Cleaning Company</i></span></a>
+  <a class="brand" href="#top" aria-label="Watson's Cleaning Company home"><img src="img/logo.png" alt="" width="365" height="390"><span><b>Watson's</b><i>Cleaning Company</i></span></a>
   <div class="links" id="links">
     <a href="#services">Services</a>
     <a href="#about">About</a>
@@ -258,7 +259,7 @@ footer .fine a{display:inline;color:#fff}
         <i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></i>
         <i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></i>
       </div>
-      <img src="img/logo.jpg" alt="Watson's Cleaning Company logo: a mop and bucket inside a green circle" width="365" height="390">
+      <img src="img/logo.png" alt="Watson's Cleaning Company logo: a mop and bucket inside a green circle" width="365" height="390">
       <span class="care">Eco-friendly products</span>
     </div>
   </div>
@@ -413,7 +414,7 @@ footer .fine a{display:inline;color:#fff}
 <footer>
   <div class="wrap">
     <div>
-      <span class="brand"><img src="img/logo.jpg" alt="" width="365" height="390" loading="lazy" style="height:64px;width:auto"><span><b>Watson's</b><i>Cleaning Company</i></span></span>
+      <span class="brand"><img src="img/logo.png" alt="" width="365" height="390" loading="lazy" style="height:64px;width:auto"><span><b>Watson's</b><i>Cleaning Company</i></span></span>
       <p style="margin-top:16px;max-width:34ch">A clean space is a better place. We don't just clean, we care.</p>
     </div>
     <div><h4>Services</h4><a href="#services">Residential</a><a href="#services">Commercial</a><a href="#services">Deep cleaning</a><a href="#services">Move-in / move-out</a><a href="#services">Post-construction</a></div>
