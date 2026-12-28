@@ -61,11 +61,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* hero */
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:auto -10% -45% 35%;height:85%;background:radial-gradient(closest-side,rgba(123,179,66,.22),transparent);pointer-events:none}
-.hero .wrap{position:relative}
+.hero .wrap{position:relative}.hero .wrap>*:not(.year){position:relative;z-index:1}
 .hero h1 .g{color:var(--g)}
 .hero h1 .script{display:block;font-size:.56em;color:#fff;margin:.12em 0 .06em;line-height:1.1}
 .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.year{position:absolute;right:0;top:-10px;font-size:clamp(90px,15vw,200px);font-weight:900;font-variation-settings:"wdth" 70;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(123,179,66,.35);pointer-events:none}
+.year{position:absolute;right:0;bottom:-12px;font-size:clamp(90px,15vw,200px);font-weight:900;font-variation-settings:"wdth" 70;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(123,179,66,.35);pointer-events:none}
 @media(max-width:700px){.year{position:static;font-size:84px;margin-bottom:12px}}
 
 /* compare */
@@ -229,7 +229,7 @@ footer a:hover{color:var(--gl)}
       <div class="bar"><i></i><i></i><i></i><span>Watson's Cleaning Company</span></div>
       <div class="screen">
         <div class="t"><b>A clean space is a <em>better place.</em></b><span class="script">We don't just clean, we care.</span><u>Book a cleaning</u></div>
-        <img src="../img/ceo.jpg" alt="" loading="lazy">
+        <img src="../img/ceo.jpg" alt="">
       </div>
     </a>
     <div>
