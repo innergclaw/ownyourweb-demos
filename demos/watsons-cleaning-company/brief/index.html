@@ -142,6 +142,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 footer a{color:#fff;text-decoration:none;font-weight:700}
 footer a:hover{color:var(--gl)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* included */
+.incgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px;text-align:left}
+.inc{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.inc .ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#0a0b09}
+.inc .ico svg{width:24px;height:24px}
+.inc h3{font-size:19px;line-height:1.2}
+.inc p{color:var(--soft);font-size:15.5px;margin-top:4px}
+.inc.opt{border-style:dashed;border-color:var(--g)}
+.inc.opt .ico{background:transparent;color:var(--gt);border:2px solid var(--g)}
+.addon{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#0a0b09;color:#a5d46f;padding:5px 11px;border-radius:999px}
+.incgrid .inc.opt{grid-column:1/-1}
+@media(max-width:700px){.incgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -258,7 +271,14 @@ footer a:hover{color:var(--gl)}
         <span class="now">$635</span>
       </div>
       <div style="margin-top:16px;position:relative"><span class="save">Save $365</span></div>
-      <p class="what">Your website, connection included.</p>
+      <p class="what">Here's everything included with your website.</p>
+      <div class="incgrid">
+        <div class="inc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><h3>Domain purchase and connection</h3><p>Your own web address, bought and connected to your site.</p></div></div>
+        <div class="inc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><div><h3>30 day maintenance</h3><p>We look after your site for the first 30 days.</p></div></div>
+        <div class="inc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><h3>Set up of business email &amp; social platforms</h3><p>Your business email and social platforms, set up for you.</p></div></div>
+        <div class="inc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg></span><div><h3>Notifications via email</h3><p>Quote requests from your site land in your inbox.</p></div></div>
+        <div class="inc opt"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></span><div><h3>Client dashboard</h3><p>For organization and professionalism.</p><span class="addon">Optional add-on</span></div></div>
+      </div>
       <div class="accept">
         <p>Reply <b>ACCEPT</b> to secure your site.</p>
         <small>Just reply to the email this brief came with.</small>
