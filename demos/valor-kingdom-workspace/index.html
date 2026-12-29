@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>VALOR KINGDOM | Client workspace</title>
+  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="../../components/ui/animated-file-upload.css?v=1">
+  <script type="module" src="./intake.mjs?v=10"></script>
+  <script type="module" src="./project-files.mjs?v=5"></script>
+  <script type="module" src="./project-previews.mjs?v=4"></script>
+</head>
+<body>
+  <main id="access" class="access">
+    <header class="access-header">OWNYOURWEB</header>
+    <div class="opening">
+      <h1>VALOR KINGDOM</h1>
+      <p class="tagline">Clothing line · Creative design workspace</p>
+    </div>
+    <form id="access-form" novalidate>
+      <label for="code">Workspace code</label>
+      <div class="code-row">
+        <input id="code" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="access-note">
+        <button class="primary" type="submit">Open workspace</button>
+      </div>
+      <p id="code-error" role="alert" hidden></p>
+      <p id="access-note">Use your project code to view or send briefs and references. No account needed.</p>
+    </form>
+    <noscript><p>Enable JavaScript to open the workspace.</p></noscript>
+  </main>
+
+  <div id="workspace" hidden>
+    <aside class="rail">
+      <span class="monogram" aria-hidden="true">VK</span>
+      <nav aria-label="Workspace">
+        <button type="button" data-view="dashboard" aria-current="page">Dashboard</button>
+        <button type="button" data-view="previews">Previews</button>
+        <button type="button" data-view="files">Files</button>
+      </nav>
+      <button type="button" id="lock">Lock<span class="wide-only"> workspace</span></button>
+    </aside>
+    <main class="content">
+      <section id="dashboard" aria-labelledby="dashboard-title">
+        <header class="page-header">
+          <h1 id="dashboard-title" tabindex="-1">VALOR KINGDOM</h1>
+          <p class="tagline">Clothing line · Creative design workspace</p>
+        </header>
+        <section class="client-reference" aria-labelledby="dashboard-reference-title" data-client-reference hidden>
+          <h2 id="dashboard-reference-title">Reference image from client</h2>
+        </section>
+        <div class="overview">
+          <section>
+            <h2>Project status</h2>
+            <p><strong>Ready for your creative brief.</strong> Share your vision and references to get the design started.</p>
+            <div class="project-actions">
+              <button class="primary" type="button" data-open="previews">View design previews</button>
+              <a class="outline action-link" href="#start-project">Start project</a>
+              <button class="outline" type="button" data-open="files">View project files</button>
+            </div>
+          </section>
+          <dl>
+            <div><dt>Client</dt><dd><span id="client-name">Client</span></dd></div>
+          </dl>
+        </div>
+        <section id="start-project" class="intake" aria-labelledby="intake-title">
+          <h2 id="intake-title">Start project</h2>
+          <p>Tell us about your clothing line, design ideas, and any inspiration for VALOR KINGDOM. Add reference photos, sketches, or examples.</p>
+          <form id="project-intake" method="post">
+            <label for="project-brief">Project details</label>
+            <p id="project-hint">Describe your vision, preferred colors, lettering, symbols, the garments you plan to use, and any target date.</p>
+            <textarea id="project-brief" rows="6" maxlength="5000" aria-describedby="project-hint" required></textarea>
+            <label for="project-references">Reference files <span class="optional">(optional)</span></label>
+            <p id="reference-hint">Up to 5 JPG, PNG, WebP, HEIC, or PDF files. Max 10 MB per file and 25 MB total.</p>
+            <div id="reference-upload" class="animated-upload">
+              <input id="project-references" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf" aria-describedby="reference-hint">
+              <button class="upload-browse" type="button" data-upload-browse aria-label="Choose reference files" aria-describedby="reference-hint" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 7.5 12 3l4.5 4.5M12 3v13.5"/>
+                </svg>
+                <span data-upload-label>Choose files</span>
+                <span class="upload-help">Or drag and drop files here</span>
+              </button>
+              <div class="upload-error" data-upload-error role="alert"></div>
+              <div class="upload-status" data-upload-status role="status"></div>
+              <ul class="upload-list" data-upload-list aria-label="Selected reference files"></ul>
+            </div>
+            <button class="primary" type="submit">Send brief and references</button>
+          </form>
+          <p id="intake-status" role="status" aria-live="polite"></p>
+          <section id="submission-receipt" class="submission-receipt" aria-labelledby="receipt-title" hidden>
+            <h3 id="receipt-title" tabindex="-1">Latest submission</h3>
+            <p id="receipt-meta" class="receipt-meta"></p>
+            <p id="receipt-brief" class="receipt-brief"></p>
+            <ul id="receipt-files" class="receipt-files" aria-label="Submitted references" hidden></ul>
+            <p class="receipt-note">This submission is saved. Open Project Files to see it again, even on another device.</p>
+            <button class="outline" type="button" data-open="files">Open project files</button>
+          </section>
+        </section>
+      </section>
+      <section id="previews" aria-labelledby="previews-title" hidden>
+        <header class="page-header">
+          <h1 id="previews-title" tabindex="-1">Design previews</h1>
+        </header>
+        <div class="preview-content">
+          <section class="client-reference" aria-labelledby="previews-reference-title" data-client-reference hidden>
+            <h2 id="previews-reference-title">Reference image from client</h2>
+          </section>
+          <p id="preview-status" role="status"></p>
+          <button class="outline" id="retry-previews" type="button" hidden>Try again</button>
+          <div id="preview-styles"></div>
+        </div>
+      </section>
+      <section id="files" aria-labelledby="files-title" hidden>
+        <header class="page-header"><h1 id="files-title" tabindex="-1">Project files</h1></header>
+        <div class="project-folder">
+          <p>Saved briefs and references for VALOR KINGDOM.</p>
+          <div class="project-actions">
+            <button class="outline" type="button" id="refresh-project-files">Refresh files</button>
+            <button class="outline" type="button" data-open="dashboard">Back to dashboard</button>
+          </div>
+          <p id="project-files-status" role="status"></p>
+          <div id="project-submissions"></div>
+          <button class="outline" type="button" id="more-project-files" hidden>Load older submissions</button>
+        </div>
+      </section>
+      <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <div class="preview-dialog-header">
+          <h2 id="preview-dialog-title"></h2>
+          <form method="dialog"><button class="outline" autofocus>Close</button></form>
+        </div>
+        <img id="preview-full-image" alt="">
+      </dialog>
+      <footer>VALOR KINGDOM client workspace <span>Built by OwnYourWeb</span></footer>
+    </main>
+  </div>
+  <template id="style-feedback-template">
+    <section class="style-feedback">
+      <form class="style-feedback-form">
+        <label>Notes for this style</label>
+        <textarea name="note" rows="3" maxlength="2000" placeholder="Type your notes here" required></textarea>
+        <button class="primary" type="submit">Post note</button>
+        <p class="style-post-status" role="status"></p>
+      </form>
+      <ul class="style-note-list"></ul>
+      <p class="style-read-status" role="status"></p>
+      <button class="outline style-load-older" type="button" hidden>Load older notes</button>
+      <button class="outline style-retry-notes" type="button" hidden>Retry loading notes</button>
+    </section>
+  </template>
+</body>
+</html>
